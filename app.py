@@ -121,7 +121,7 @@ BOT_JS_CODE = r"""
 
     const SERVER_URL = "https://ai-bot-aji4.onrender.com";
     const BOT_NAME = "R-A AI BOT";
-    const BOT_LOGO = "https://i.postimg.cc/7L41yMsB/file-00000000a7e88211b85ac0539fe2a7ce.webp";
+    const BOT_LOGO = "https://i.postimg.cc/tRBBtfS1/file-00000000c6208211ac3df83c60882a34.png";
     const COMMUNITY_NAME = "R-A TRADING COMMUNITY";
     const COMMUNITY_LOGO = "https://i.postimg.cc/CKdmbV76/file-0000000016a482119619e0cb99151c28.png";
     const TELEGRAM_URL = "https://t.me/+x1QYA_1-sSs0NTk1";
@@ -135,34 +135,34 @@ BOT_JS_CODE = r"""
     style.innerHTML = [
         '@keyframes qF{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}',
         '@keyframes qL{0%,100%{top:2%}50%{top:96%}}',
-        '@keyframes qG{0%,100%{box-shadow:0 0 20px rgba(255,215,0,.78),0 0 42px rgba(255,215,0,.45),inset 0 0 16px rgba(255,215,0,.45)}50%{box-shadow:0 0 32px rgba(255,235,59,1),0 0 64px rgba(255,215,0,.78),inset 0 0 24px rgba(255,235,59,.75)}}',
-        '@keyframes qYSparks{0%,100%{opacity:.35;transform:scale(.92)}50%{opacity:.98;transform:scale(1.2)}}',
+        '@keyframes qG{0%,100%{box-shadow:0 0 24px rgba(255,215,0,.95),0 0 48px rgba(0,229,255,.55),0 0 68px rgba(255,215,0,.45),inset 0 0 18px rgba(255,235,59,.6)}50%{box-shadow:0 0 36px rgba(255,235,59,1),0 0 68px rgba(255,64,129,.65),0 0 92px rgba(255,215,0,.8),inset 0 0 26px rgba(255,235,59,.85)}}',
+        '@keyframes qYSparks{0%,100%{opacity:.45;transform:scale(.92)}50%{opacity:1;transform:scale(1.28)}}',
         '@keyframes qP{0%{opacity:0;transform:translate(-50%,-50%) scale(.84)}12%,88%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.92)}}',
-        '@keyframes qLabelShift{0%{color:#FFD700;text-shadow:0 0 10px rgba(255,215,0,.9);letter-spacing:.7px}25%{color:#00E5FF;text-shadow:0 0 12px rgba(0,229,255,.95);letter-spacing:1.1px}50%{color:#00E676;text-shadow:0 0 12px rgba(0,230,118,.95);letter-spacing:.8px}75%{color:#FF4081;text-shadow:0 0 12px rgba(255,64,129,.95);letter-spacing:1.1px}100%{color:#FFD700;text-shadow:0 0 10px rgba(255,215,0,.9);letter-spacing:.7px}}',
-        '@keyframes qPassBorder{0%{border-color:#00ff66;box-shadow:0 12px 32px rgba(0,0,0,.92),0 0 22px rgba(0,255,102,.75)}33%{border-color:#00f0ff;box-shadow:0 12px 32px rgba(0,0,0,.92),0 0 24px rgba(0,240,255,.8)}66%{border-color:#ffd000;box-shadow:0 12px 32px rgba(0,0,0,.92),0 0 24px rgba(255,208,0,.8)}100%{border-color:#00ff66;box-shadow:0 12px 32px rgba(0,0,0,.92),0 0 22px rgba(0,255,102,.75)}}',
+        '@keyframes qLabelShift{0%{color:#FFD700;text-shadow:0 0 12px rgba(255,215,0,1),0 0 22px rgba(255,145,0,.75);letter-spacing:.7px}25%{color:#00E5FF;text-shadow:0 0 14px rgba(0,229,255,1),0 0 24px rgba(0,230,118,.75);letter-spacing:1.15px}50%{color:#00E676;text-shadow:0 0 14px rgba(0,230,118,1),0 0 24px rgba(0,229,255,.75);letter-spacing:.85px}75%{color:#FF4081;text-shadow:0 0 14px rgba(255,64,129,1),0 0 24px rgba(255,215,0,.75);letter-spacing:1.15px}100%{color:#FFD700;text-shadow:0 0 12px rgba(255,215,0,1),0 0 22px rgba(255,145,0,.75);letter-spacing:.7px}}',
+        '@keyframes qPassBorder{0%{border-color:#00ff66;box-shadow:0 12px 34px rgba(0,0,0,.95),0 0 24px rgba(0,255,102,.85),0 0 42px rgba(0,240,255,.35)}33%{border-color:#00f0ff;box-shadow:0 12px 34px rgba(0,0,0,.95),0 0 26px rgba(0,240,255,.9),0 0 44px rgba(255,64,129,.4)}66%{border-color:#ffd000;box-shadow:0 12px 34px rgba(0,0,0,.95),0 0 26px rgba(255,208,0,.9),0 0 44px rgba(0,255,102,.38)}100%{border-color:#00ff66;box-shadow:0 12px 34px rgba(0,0,0,.95),0 0 24px rgba(0,255,102,.85),0 0 42px rgba(0,240,255,.35)}}',
         '@keyframes qModalIn{0%{opacity:0;transform:translate(-50%,-46%) scale(.94)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}',
         '@keyframes qSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}',
-        '#ra-pass-modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(296px,calc(100vw - 34px));background:linear-gradient(165deg,#0f1d33 0%,#070e1a 55%,#050a13 100%);border:2px solid #00ff66;border-radius:15px;padding:11px;box-sizing:border-box;font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;color:#fff;z-index:1000002;animation:qModalIn .32s ease forwards,qPassBorder 4.5s infinite linear}',
+        '#ra-pass-modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(296px,calc(100vw - 34px));background:linear-gradient(165deg,#122440 0%,#070e1a 55%,#040811 100%);border:2px solid #00ff66;border-radius:15px;padding:11px;box-sizing:border-box;font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;color:#fff;z-index:1000002;animation:qModalIn .3s ease forwards,qPassBorder 4s infinite linear}',
         '.ra-auth-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;cursor:grab}',
         '.ra-auth-brand{display:flex;align-items:center;gap:8px;min-width:0}',
-        '.ra-auth-avatar{width:38px;height:38px;border-radius:50%;border:1.5px solid #ffd000;overflow:hidden;flex-shrink:0;box-shadow:0 0 16px rgba(255,208,0,.78)}',
+        '.ra-auth-avatar{width:40px;height:40px;border-radius:50%;border:2px solid #ffd000;overflow:hidden;flex-shrink:0;box-shadow:0 0 18px rgba(255,208,0,.9),0 0 28px rgba(0,240,255,.45)}',
         '.ra-auth-avatar img{width:100%;height:100%;object-fit:cover}',
-        '.ra-auth-title{font-size:11.5px;font-weight:800;letter-spacing:.35px;background:linear-gradient(90deg,#ffffff 0%,#00ff66 50%,#00f0ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}',
-        '.ra-auth-sub{font-size:8px;font-weight:700;color:#ffd000;letter-spacing:.7px;margin-top:1px}',
+        '.ra-auth-title{font-size:11.5px;font-weight:900;letter-spacing:.4px;background:linear-gradient(90deg,#ffffff 0%,#ffd000 35%,#00ff66 70%,#00f0ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}',
+        '.ra-auth-sub{font-size:8px;font-weight:800;color:#00f0ff;letter-spacing:.75px;margin-top:1px}',
         '.ra-auth-close{width:24px;height:24px;border-radius:50%;border:1px solid #2b4566;background:#101e33;color:#e2e8f0;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center}',
-        '.ra-vip-card{display:flex;align-items:center;gap:9px;background:linear-gradient(135deg,#12223b 0%,#0b1628 100%);border:1px solid #28466b;border-radius:11px;padding:8px 9px;margin-bottom:8px}',
+        '.ra-vip-card{display:flex;align-items:center;gap:9px;background:linear-gradient(135deg,#152947 0%,#0b1628 100%);border:1px solid #2e517a;border-radius:11px;padding:8px 9px;margin-bottom:8px}',
         '.ra-vip-logo{width:38px;height:38px;border-radius:9px;border:1.5px solid #ffd000;overflow:hidden;flex-shrink:0;background:#17080a}',
         '.ra-vip-logo img{width:100%;height:100%;object-fit:cover}',
         '.ra-vip-title{font-size:10.5px;font-weight:700;color:#fff}',
-        '.ra-vip-desc{font-size:8.5px;color:#a3bad0;margin-top:2px}',
-        '.ra-tg-card{display:flex;align-items:center;gap:9px;background:linear-gradient(135deg,#0e294a 0%,#091a30 100%);border:1.5px solid #00f0ff;border-radius:11px;padding:8px 9px;margin-bottom:10px;cursor:pointer;text-decoration:none;box-shadow:0 0 14px rgba(0,240,255,.45)}',
+        '.ra-vip-desc{font-size:8.5px;color:#b8d0e6;margin-top:2px}',
+        '.ra-tg-card{display:flex;align-items:center;gap:9px;background:linear-gradient(135deg,#0f3259 0%,#091a30 100%);border:1.5px solid #00f0ff;border-radius:11px;padding:8px 9px;margin-bottom:10px;cursor:pointer;text-decoration:none;box-shadow:0 0 18px rgba(0,240,255,.55)}',
         '.ra-tg-icon{width:31px;height:31px;border-radius:50%;background:linear-gradient(135deg,#229ED9,#00f0ff);display:flex;align-items:center;justify-content:center;color:#041019;font-weight:900;font-size:14px;flex-shrink:0}',
         '.ra-tg-title{font-size:10.5px;font-weight:800;color:#fff}',
         '.ra-tg-sub{font-size:8.5px;color:#7dd3fc;margin-top:1px}',
         '.ra-key-label{font-size:9.5px;font-weight:700;color:#dbeafe;margin-bottom:5px;display:block}',
-        '.ra-key-input{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:9px;border:1px solid #2e4c70;background:#0c1729;color:#fff;font-size:10.5px;outline:none;margin-bottom:9px}',
-        '.ra-key-input:focus{border-color:#00f0ff}',
-        '.ra-activate-btn{width:100%;padding:9px;border:1px solid rgba(255,255,255,.22);border-radius:9px;background:linear-gradient(90deg,#ff6b4a 0%,#e08263 50%,#52c47a 100%);color:#0b111a;font-weight:800;font-size:11px;letter-spacing:.4px;cursor:pointer}',
+        '.ra-key-input{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:9px;border:1.5px solid #355a85;background:#0c1729;color:#fff;font-size:10.5px;outline:none;margin-bottom:9px}',
+        '.ra-key-input:focus{border-color:#00f0ff;box-shadow:0 0 12px rgba(0,240,255,.45)}',
+        '.ra-activate-btn{width:100%;padding:9px;border:1px solid rgba(255,255,255,.28);border-radius:9px;background:linear-gradient(90deg,#ff4d6d 0%,#ffd000 50%,#00ff66 100%);color:#060c14;font-weight:900;font-size:11px;letter-spacing:.45px;cursor:pointer;box-shadow:0 0 18px rgba(0,255,102,.45)}',
         '.ra-activate-btn:disabled{opacity:.7;cursor:not-allowed}',
         '.ra-auth-status{margin-top:7px;min-height:16px;font-size:9.5px;font-weight:700;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px}',
         '.ra-spinner{width:11px;height:11px;border:2px solid rgba(0,240,255,.25);border-top-color:#00f0ff;border-radius:50%;animation:qSpin .7s linear infinite;display:inline-block}',
@@ -214,18 +214,18 @@ BOT_JS_CODE = r"""
 
     const w = document.createElement('div');
     w.id = 'qx-b';
-    w.style.cssText = 'position:relative;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,235,59,.34),rgba(255,215,0,.16) 52%,#090d16 90%);display:flex;align-items:center;justify-content:center;border:2.5px solid #FFD700;animation:qF 4.2s ease-in-out infinite,qG 4.8s ease-in-out infinite;overflow:visible';
+    w.style.cssText = 'position:relative;width:76px;height:76px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,235,59,.42),rgba(0,229,255,.18) 55%,#090d16 92%);display:flex;align-items:center;justify-content:center;border:2.5px solid #FFD700;animation:qF 4.2s ease-in-out infinite,qG 4.4s ease-in-out infinite;overflow:visible';
     w.innerHTML = [
-        '<span style="position:absolute;inset:-9px;border-radius:50%;background:radial-gradient(circle,rgba(255,215,0,.44) 0%,rgba(255,235,59,.18) 55%,transparent 75%);pointer-events:none;animation:qYSparks 4.5s ease-in-out infinite"></span>',
-        '<span style="position:absolute;top:2px;left:8px;width:7px;height:7px;border-radius:50%;background:#FFF59D;box-shadow:0 0 10px 3px #FFD700;pointer-events:none;animation:qYSparks 3.6s ease-in-out infinite"></span>',
-        '<span style="position:absolute;bottom:4px;right:8px;width:6px;height:6px;border-radius:50%;background:#FFEE58;box-shadow:0 0 10px 3px #FFD700;pointer-events:none;animation:qYSparks 4.4s ease-in-out infinite"></span>',
-        '<span style="position:absolute;top:12px;right:2px;width:5px;height:5px;border-radius:50%;background:#FFF176;box-shadow:0 0 8px 2px #FFD700;pointer-events:none;animation:qYSparks 5.2s ease-in-out infinite"></span>',
+        '<span style="position:absolute;inset:-10px;border-radius:50%;background:radial-gradient(circle,rgba(255,215,0,.52) 0%,rgba(0,229,255,.22) 55%,transparent 75%);pointer-events:none;animation:qYSparks 4.2s ease-in-out infinite"></span>',
+        '<span style="position:absolute;top:2px;left:8px;width:8px;height:8px;border-radius:50%;background:#FFF59D;box-shadow:0 0 12px 3px #FFD700;pointer-events:none;animation:qYSparks 3.4s ease-in-out infinite"></span>',
+        '<span style="position:absolute;bottom:4px;right:8px;width:7px;height:7px;border-radius:50%;background:#00E5FF;box-shadow:0 0 12px 3px #00E5FF;pointer-events:none;animation:qYSparks 4.1s ease-in-out infinite"></span>',
+        '<span style="position:absolute;top:12px;right:2px;width:6px;height:6px;border-radius:50%;background:#FF4081;box-shadow:0 0 10px 2px #FF4081;pointer-events:none;animation:qYSparks 4.8s ease-in-out infinite"></span>',
         '<img src="' + BOT_LOGO + '" alt="' + BOT_NAME + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%;position:relative;z-index:2;pointer-events:none">'
     ].join('');
 
     const labelEl = document.createElement('div');
     labelEl.innerText = BOT_NAME;
-    labelEl.style.cssText = 'font-family:"Trebuchet MS","Segoe UI",sans-serif;font-size:9.5px;font-weight:900;font-style:italic;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:rgba(5,10,18,.88);border:1px solid rgba(255,215,0,.6);pointer-events:none;white-space:nowrap;animation:qLabelShift 3.6s ease-in-out infinite';
+    labelEl.style.cssText = 'font-family:"Trebuchet MS","Segoe UI",sans-serif;font-size:10px;font-weight:900;font-style:italic;text-transform:uppercase;padding:2px 9px;border-radius:999px;background:rgba(5,10,18,.92);border:1.5px solid rgba(255,215,0,.75);pointer-events:none;white-space:nowrap;animation:qLabelShift 3.2s ease-in-out infinite';
 
     wrap.appendChild(w);
     wrap.appendChild(labelEl);
@@ -278,8 +278,8 @@ BOT_JS_CODE = r"""
 
     const sc = document.createElement('div');
     sc.id = 'qx-b-scan';
-    sc.style.cssText = 'position:fixed;display:none;z-index:9999997;pointer-events:none;border-radius:14px;border:1.5px solid rgba(255,215,0,.75);background:radial-gradient(circle,transparent 55%,rgba(0,229,255,.08) 100%),linear-gradient(rgba(255,215,0,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,215,0,.06) 1px,transparent 1px);background-size:100% 100%,22px 22px,22px 22px;box-shadow:inset 0 0 28px rgba(255,215,0,.25);overflow:hidden';
-    sc.innerHTML = '<div style="position:absolute;left:0;width:100%;height:3.5px;background:linear-gradient(90deg,transparent,#00E5FF,#FFD700,#00E5FF,transparent);box-shadow:0 0 20px 4px #FFD700;animation:qL 2.4s ease-in-out infinite"></div>';
+    sc.style.cssText = 'position:fixed;display:none;z-index:9999997;pointer-events:none;border-radius:14px;border:2px solid rgba(255,215,0,.9);background:radial-gradient(circle,transparent 52%,rgba(0,229,255,.14) 100%),linear-gradient(rgba(0,229,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,215,0,.1) 1px,transparent 1px);background-size:100% 100%,22px 22px,22px 22px;box-shadow:inset 0 0 34px rgba(0,229,255,.32),0 0 24px rgba(255,215,0,.35);overflow:hidden';
+    sc.innerHTML = '<div style="position:absolute;left:0;width:100%;height:4px;background:linear-gradient(90deg,transparent,#00E5FF,#00E676,#FFD700,#FF4081,#00E5FF,transparent);box-shadow:0 0 22px 4px #00E5FF,0 0 32px 6px #FFD700;animation:qL 2.2s ease-in-out infinite"></div>';
     document.body.appendChild(sc);
 
     const u = document.createElement('div');
@@ -304,7 +304,7 @@ BOT_JS_CODE = r"""
         authStatus.style.color = '#00f0ff';
         authStatus.innerHTML = '<span class="ra-spinner"></span><span>Verifying access key...</span>';
 
-        await new Promise((r) => setTimeout(r, 850));
+        await new Promise((r) => setTimeout(r, 800));
 
         let isValid = false;
         try {
@@ -337,7 +337,7 @@ BOT_JS_CODE = r"""
         setTimeout(() => {
             passModal.remove();
             wrap.style.display = 'flex';
-        }, 280);
+        }, 260);
     }
 
     activateBtn.onclick = handleActivate;
@@ -382,38 +382,46 @@ BOT_JS_CODE = r"""
         if (el) el.click();
     }
 
-    function detectAssetAndTf() {
+    function detectMarketContext() {
         let asset = 'EUR/USD OTC';
         let tf = '1m';
+        let payout = 85;
         try {
-            const items = document.querySelectorAll('button,[role=button],span,div');
+            const items = document.querySelectorAll('button,[role=button],span,div,a');
             for (const el of items) {
                 if (wrap.contains(el) || sc.contains(el) || u.contains(el)) continue;
                 const txt = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
-                if (!txt || txt.length > 36) continue;
+                if (!txt || txt.length > 42) continue;
                 const fx = txt.match(/\b([A-Z]{2,6}\s*\/\s*[A-Z]{2,6}(?:\s+OTC)?)\b/i);
                 if (fx) { asset = fx[1].replace(/\s+/g, '').replace(/OTC/i, ' OTC').trim(); break; }
+                const cr = txt.match(/\b((?:BTC|ETH|SOL|XRP|DOGE|ADA|LTC|AVAX|DOT|LINK|TON|TRX|BNB)(?:USDT|USD)?(?:\s+OTC)?)\b/i);
+                if (cr) { asset = cr[1].replace(/\s+/g, '').replace(/OTC/i, ' OTC').trim(); break; }
+                const cm = txt.match(/\b((?:XAU|GOLD|XAG|SILVER|USCRUDE|UKBRENT|WTI)(?:\/USD)?(?:\s+OTC)?)\b/i);
+                if (cm) { asset = cm[1].replace(/\s+/g, '').replace(/OTC/i, ' OTC').trim(); break; }
             }
             for (const el of items) {
                 if (wrap.contains(el) || sc.contains(el) || u.contains(el)) continue;
                 const t = (el.innerText || el.textContent || '').trim();
-                if (/^(5s|10s|15s|30s|1m|2m|3m|5m)$/i.test(t)) {
-                    const active = el.getAttribute('aria-pressed') === 'true' || el.getAttribute('aria-selected') === 'true' || /active|selected/i.test(el.className || '');
+                if (/^(5s|10s|15s|30s|1m|2m|3m|5m|15m)$/i.test(t)) {
+                    const active = el.getAttribute('aria-pressed') === 'true' || el.getAttribute('aria-selected') === 'true' || /active|selected|current/i.test(el.className || '');
                     if (active) { tf = t; break; }
                 }
             }
+            const bodyTxt = document.body ? document.body.innerText : '';
+            const pm = bodyTxt.match(/(8\d|9\d)\s*%/);
+            if (pm) payout = parseFloat(pm[1]);
         } catch (_) {}
-        return { asset, tf };
+        return { asset, tf, payout };
     }
 
     function computeCanvasBias(cv) {
         let g = 0, r = 0;
         try {
             if (cv && cv.width > 0 && cv.height > 0) {
-                const d = cv.getContext('2d', { willReadFrequently: true }).getImageData(cv.width * 0.4, cv.height * 0.2, cv.width * 0.4, cv.height * 0.6).data;
-                for (let i = 0; i < d.length; i += 40) {
-                    if (d[i + 1] > d[i] + 25) g++;
-                    if (d[i] > d[i + 1] + 25) r++;
+                const d = cv.getContext('2d', { willReadFrequently: true }).getImageData(cv.width * 0.35, cv.height * 0.2, cv.width * 0.45, cv.height * 0.6).data;
+                for (let i = 0; i < d.length; i += 36) {
+                    if (d[i + 1] > d[i] + 25 && d[i + 1] > d[i + 2] + 15) g++;
+                    if (d[i] > d[i + 1] + 25 && d[i] > d[i + 2] + 15) r++;
                 }
             }
         } catch (_) {}
@@ -421,11 +429,12 @@ BOT_JS_CODE = r"""
         return g > r;
     }
 
-    async function fetchAuthenticSignal(asset, tf, canvasBias) {
+    async function fetchAuthenticSignal(ctx, canvasBias) {
         try {
             const ctrl = new AbortController();
             const tid = setTimeout(() => ctrl.abort(), 1400);
-            const url = `${SERVER_URL}/signal?mode=1m&asset=${encodeURIComponent(asset)}&tf=${encodeURIComponent(tf)}&payout=85&key=${encodeURIComponent(verifiedKey)}&t=${Date.now()}`;
+            const biasParam = typeof canvasBias === 'boolean' ? (canvasBias ? 'UP' : 'DOWN') : '';
+            const url = `${SERVER_URL}/signal?mode=1m&asset=${encodeURIComponent(ctx.asset)}&tf=${encodeURIComponent(ctx.tf)}&payout=${encodeURIComponent(ctx.payout)}&bias=${encodeURIComponent(biasParam)}&key=${encodeURIComponent(verifiedKey)}&t=${Date.now()}`;
             const res = await fetch(url, { signal: ctrl.signal });
             clearTimeout(tid);
             if (res.ok) {
@@ -436,7 +445,10 @@ BOT_JS_CODE = r"""
             }
         } catch (_) {}
         if (typeof canvasBias === 'boolean') return canvasBias;
-        return (Math.floor(Date.now() / 60000) % 2) === 0;
+        const seedStr = `${ctx.asset}|${ctx.tf}|${Math.floor(Date.now() / 60000)}`;
+        let h = 0;
+        for (let i = 0; i < seedStr.length; i++) h = ((h << 5) - h + seedStr.charCodeAt(i)) | 0;
+        return (Math.abs(h) % 2) === 0;
     }
 
     function renderCandleInstant(up) {
@@ -445,7 +457,7 @@ BOT_JS_CODE = r"""
             ? 'linear-gradient(180deg,#B9F6CA,#00E676,#00B248)'
             : 'linear-gradient(180deg,#FF8A80,#FF1744,#B71C1C)';
         u.style.animation = 'none';
-        u.innerHTML = '<div style="width:5px;height:36px;background:' + cl + ';box-shadow:0 0 16px ' + cl + '"></div><div style="width:40px;height:145px;background:' + gr + ';border-radius:6px;box-shadow:0 0 42px ' + cl + ',inset 0 0 14px rgba(255,255,255,.75);border:1.5px solid #fff"></div><div style="width:5px;height:36px;background:' + cl + ';box-shadow:0 0 16px ' + cl + '"></div>';
+        u.innerHTML = '<div style="width:5px;height:36px;background:' + cl + ';box-shadow:0 0 18px ' + cl + '"></div><div style="width:40px;height:145px;background:' + gr + ';border-radius:6px;box-shadow:0 0 46px ' + cl + ',inset 0 0 14px rgba(255,255,255,.8);border:1.5px solid #fff"></div><div style="width:5px;height:36px;background:' + cl + ';box-shadow:0 0 18px ' + cl + '"></div>';
         u.style.display = 'flex';
         void u.offsetHeight;
         u.style.animation = 'qP 3.5s forwards';
@@ -458,7 +470,7 @@ BOT_JS_CODE = r"""
         if (bz) return;
         bz = 1;
 
-        const { asset, tf } = detectAssetAndTf();
+        const ctx = detectMarketContext();
         const cv = document.querySelector('canvas');
         if (cv) {
             const r = cv.getBoundingClientRect();
@@ -469,7 +481,7 @@ BOT_JS_CODE = r"""
         sc.style.display = 'block';
 
         const canvasBias = computeCanvasBias(cv);
-        const signalPromise = fetchAuthenticSignal(asset, tf, canvasBias);
+        const signalPromise = fetchAuthenticSignal(ctx, canvasBias);
 
         setTimeout(async () => {
             const resolvedUp = await signalPromise;
@@ -747,7 +759,7 @@ class LiveMarketTechnicalEngine:
         return macd_line - (signal_line - closes[-1] * 0.001)
 
     @staticmethod
-    def _analyze_candles(candles: list, source: str, mode: str = "1m", tf: str = "", is_otc: bool = False) -> dict:
+    def _analyze_candles(candles: list, source: str, mode: str = "1m", tf: str = "", is_otc: bool = False, bias: str = "") -> dict:
         if not candles or len(candles) < 4:
             return {"valid": False}
 
@@ -830,6 +842,11 @@ class LiveMarketTechnicalEngine:
                 bear_pts += 2.5
             else:
                 bull_pts += 2.5
+
+        if bias == "UP":
+            bull_pts += 1.4
+        elif bias == "DOWN":
+            bear_pts += 1.4
 
         if abs(bull_pts - bear_pts) < 0.01:
             step_sec = 5 if is_micro else 60
@@ -943,34 +960,34 @@ class LiveMarketTechnicalEngine:
         return candles
 
     @classmethod
-    def get_live_market_analysis(cls, resolved: dict, mode: str, tf: str = "") -> dict:
+    def get_live_market_analysis(cls, resolved: dict, mode: str, tf: str = "", bias: str = "") -> dict:
         interval = "1min"
         is_otc = resolved.get("category") == "OTC"
         if resolved.get("binance_pair"):
             candles = cls.fetch_binance_candles(resolved["binance_pair"], "1m")
-            res = cls._analyze_candles(candles, "Binance", mode=mode, tf=tf, is_otc=is_otc)
+            res = cls._analyze_candles(candles, "Binance", mode=mode, tf=tf, is_otc=is_otc, bias=bias)
             if res.get("valid"):
                 return res
 
         td_candles = cls.fetch_twelvedata_candles(resolved["symbol"], interval)
-        res = cls._analyze_candles(td_candles, "TwelveData", mode=mode, tf=tf, is_otc=is_otc)
+        res = cls._analyze_candles(td_candles, "TwelveData", mode=mode, tf=tf, is_otc=is_otc, bias=bias)
         if res.get("valid"):
             return res
 
         av_candles = cls.fetch_alphavantage_fx(resolved["base"], resolved["quote"])
-        res = cls._analyze_candles(av_candles, "AlphaVantage", mode=mode, tf=tf, is_otc=is_otc)
+        res = cls._analyze_candles(av_candles, "AlphaVantage", mode=mode, tf=tf, is_otc=is_otc, bias=bias)
         if res.get("valid"):
             return res
 
         base_c = resolved.get("base", "EUR")
         if base_c and base_c not in ("USD", "IDX"):
             base_td = cls.fetch_twelvedata_candles(f"{base_c}/USD", interval)
-            res = cls._analyze_candles(base_td, f"TwelveData-{base_c}/USD", mode=mode, tf=tf, is_otc=is_otc)
+            res = cls._analyze_candles(base_td, f"TwelveData-{base_c}/USD", mode=mode, tf=tf, is_otc=is_otc, bias=bias)
             if res.get("valid"):
                 return res
 
         det_candles = cls.deterministic_market_candles(resolved, mode, tf)
-        return cls._analyze_candles(det_candles, f"{resolved['category']}-Engine", mode=mode, tf=tf, is_otc=is_otc)
+        return cls._analyze_candles(det_candles, f"{resolved['category']}-Engine", mode=mode, tf=tf, is_otc=is_otc, bias=bias)
 
 
 class NewsAndAIVerifier:
@@ -1091,9 +1108,10 @@ def get_signal():
     raw_asset = request.args.get("asset", "EUR/USD OTC")
     tf = request.args.get("tf", mode)
     payout = float(request.args.get("payout", "85") or "85")
+    bias = str(request.args.get("bias", "")).strip().upper()
 
     resolved = AllMarketResolver.resolve(raw_asset, payout)
-    analysis = LiveMarketTechnicalEngine.get_live_market_analysis(resolved, mode, tf=tf)
+    analysis = LiveMarketTechnicalEngine.get_live_market_analysis(resolved, mode, tf=tf, bias=bias)
 
     candidate_sig = analysis.get("signal") or ("CALL" if (int(time.time()) % 2 == 0) else "PUT")
     rsi = analysis.get("rsi", 50.0)
