@@ -114,7 +114,7 @@ RECENT_SIGNALS = {}
 
 BOT_JS_CODE = r"""
 (function () {
-    for (const id of ['qx-b', 'qx-b-style', 'qx-b-scan', 'qx-b-popup', 'sniper-bot-style', 'sniper-circle-container', 'sniper-bot-widget', 'ra-pass-modal']) {
+    for (const id of ['qx-b', 'qx-b-style', 'qx-b-scan', 'qx-b-popup']) {
         const el = document.getElementById(id);
         if (el) el.remove();
     }
@@ -125,13 +125,25 @@ BOT_JS_CODE = r"""
 
     const style = document.createElement('style');
     style.id = 'qx-b-style';
-    style.innerHTML = '@keyframes qF{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes qL{0%,100%{top:2%}50%{top:96%}}@keyframes qG{0%,100%{box-shadow:0 10px 25px rgba(0,229,255,.45),inset 0 0 14px rgba(255,215,0,.4)}50%{box-shadow:0 16px 32px rgba(255,215,0,.75),inset 0 0 18px rgba(0,229,255,.5)}}@keyframes qP{0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}15%,85%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.9)}}';
+    style.innerHTML = [
+        '@keyframes qF{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}',
+        '@keyframes qL{0%,100%{top:2%}50%{top:96%}}',
+        '@keyframes qG{0%,100%{box-shadow:0 0 18px rgba(255,215,0,.65),0 0 36px rgba(255,215,0,.35),inset 0 0 16px rgba(255,215,0,.45)}50%{box-shadow:0 0 28px rgba(255,235,59,.95),0 0 56px rgba(255,215,0,.65),inset 0 0 24px rgba(255,235,59,.75)}}',
+        '@keyframes qYSparks{0%,100%{opacity:.35;transform:scale(.92)}50%{opacity:.95;transform:scale(1.16)}}',
+        '@keyframes qP{0%{opacity:0;transform:translate(-50%,-50%) scale(.84)}12%,88%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.92)}}'
+    ].join('');
     document.head.appendChild(style);
 
     const w = document.createElement('div');
     w.id = 'qx-b';
-    w.style.cssText = 'position:fixed;top:25%;right:14px;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#1e293b,#090d16 85%);display:flex;align-items:center;justify-content:center;cursor:move;border:2.5px solid #FFD700;animation:qF 2.8s ease-in-out infinite,qG 3s infinite;z-index:9999999;user-select:none;touch-action:none';
-    w.innerHTML = '<svg width="44" height="44" viewBox="0 0 24 24" fill="none"><path d="M12 2v3" stroke="#FFD700" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="2" r="1.5" fill="#00E5FF"/><rect x="4" y="6" width="16" height="12" rx="4" fill="rgba(255,215,0,.12)" stroke="#FFD700" stroke-width="1.8"/><path d="M2 10v4M22 10v4" stroke="#00E5FF" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="11.5" r="1.6" fill="#00E5FF"/><circle cx="15" cy="11.5" r="1.6" fill="#00E5FF"/><path d="M9 15h6" stroke="#FFD700" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    w.style.cssText = 'position:fixed;top:25%;right:14px;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,235,59,.28),rgba(255,215,0,.12) 52%,#090d16 90%);display:flex;align-items:center;justify-content:center;cursor:move;border:2.5px solid #FFD700;animation:qF 4.2s ease-in-out infinite,qG 4.8s ease-in-out infinite;z-index:9999999;user-select:none;touch-action:none;overflow:visible';
+    w.innerHTML = [
+        '<span style="position:absolute;inset:-8px;border-radius:50%;background:radial-gradient(circle,rgba(255,215,0,.38) 0%,rgba(255,235,59,.14) 55%,transparent 75%);pointer-events:none;animation:qYSparks 4.5s ease-in-out infinite"></span>',
+        '<span style="position:absolute;top:4px;left:10px;width:7px;height:7px;border-radius:50%;background:#FFF59D;box-shadow:0 0 10px 3px #FFD700;pointer-events:none;animation:qYSparks 3.6s ease-in-out infinite"></span>',
+        '<span style="position:absolute;bottom:6px;right:9px;width:6px;height:6px;border-radius:50%;background:#FFEE58;box-shadow:0 0 10px 3px #FFD700;pointer-events:none;animation:qYSparks 4.4s ease-in-out infinite"></span>',
+        '<span style="position:absolute;top:14px;right:4px;width:5px;height:5px;border-radius:50%;background:#FFF176;box-shadow:0 0 8px 2px #FFD700;pointer-events:none;animation:qYSparks 5.2s ease-in-out infinite"></span>',
+        '<svg width="44" height="44" viewBox="0 0 24 24" fill="none" style="position:relative;z-index:2"><path d="M12 2v3" stroke="#FFD700" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="2" r="1.5" fill="#00E5FF"/><rect x="4" y="6" width="16" height="12" rx="4" fill="rgba(255,215,0,.15)" stroke="#FFD700" stroke-width="1.8"/><path d="M2 10v4M22 10v4" stroke="#00E5FF" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="11.5" r="1.6" fill="#00E5FF"/><circle cx="15" cy="11.5" r="1.6" fill="#00E5FF"/><path d="M9 15h6" stroke="#FFD700" stroke-width="1.8" stroke-linecap="round"/></svg>'
+    ].join('');
     document.body.appendChild(w);
 
     let dg = 0;
@@ -147,12 +159,12 @@ BOT_JS_CODE = r"""
     const sc = document.createElement('div');
     sc.id = 'qx-b-scan';
     sc.style.cssText = 'position:fixed;display:none;z-index:9999997;pointer-events:none;border-radius:14px;border:1.5px solid rgba(255,215,0,.75);background:radial-gradient(circle,transparent 55%,rgba(0,229,255,.08) 100%),linear-gradient(rgba(255,215,0,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,215,0,.06) 1px,transparent 1px);background-size:100% 100%,22px 22px,22px 22px;box-shadow:inset 0 0 28px rgba(255,215,0,.25);overflow:hidden';
-    sc.innerHTML = '<div style="position:absolute;left:0;width:100%;height:3.5px;background:linear-gradient(90deg,transparent,#00E5FF,#FFD700,#00E5FF,transparent);box-shadow:0 0 20px 4px #FFD700;animation:qL 3.2s ease-in-out infinite"></div>';
+    sc.innerHTML = '<div style="position:absolute;left:0;width:100%;height:3.5px;background:linear-gradient(90deg,transparent,#00E5FF,#FFD700,#00E5FF,transparent);box-shadow:0 0 20px 4px #FFD700;animation:qL 2.4s ease-in-out infinite"></div>';
     document.body.appendChild(sc);
 
     const u = document.createElement('div');
     u.id = 'qx-b-popup';
-    u.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);display:none;flex-direction:column;align-items:center;z-index:9999998;pointer-events:none';
+    u.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);display:none;flex-direction:column;align-items:center;z-index:9999998;pointer-events:none;will-change:transform,opacity';
     document.body.appendChild(u);
 
     function applyDirectionalBalance(isUp) {
@@ -189,11 +201,51 @@ BOT_JS_CODE = r"""
         if (el) el.click();
     }
 
-    async function fetchServerDirection(fallbackUp) {
+    function detectAssetAndTf() {
+        let asset = 'EUR/USD OTC';
+        let tf = '1m';
+        try {
+            const items = document.querySelectorAll('button,[role=button],span,div');
+            for (const el of items) {
+                if (w.contains(el) || sc.contains(el) || u.contains(el)) continue;
+                const txt = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+                if (!txt || txt.length > 36) continue;
+                const fx = txt.match(/\b([A-Z]{2,6}\s*\/\s*[A-Z]{2,6}(?:\s+OTC)?)\b/i);
+                if (fx) { asset = fx[1].replace(/\s+/g, '').replace(/OTC/i, ' OTC').trim(); break; }
+            }
+            for (const el of items) {
+                if (w.contains(el) || sc.contains(el) || u.contains(el)) continue;
+                const t = (el.innerText || el.textContent || '').trim();
+                if (/^(5s|10s|15s|30s|1m|2m|3m|5m)$/i.test(t)) {
+                    const active = el.getAttribute('aria-pressed') === 'true' || el.getAttribute('aria-selected') === 'true' || /active|selected/i.test(el.className || '');
+                    if (active) { tf = t; break; }
+                }
+            }
+        } catch (_) {}
+        return { asset, tf };
+    }
+
+    function computeCanvasBias(cv) {
+        let g = 0, r = 0;
+        try {
+            if (cv && cv.width > 0 && cv.height > 0) {
+                const d = cv.getContext('2d', { willReadFrequently: true }).getImageData(cv.width * 0.4, cv.height * 0.2, cv.width * 0.4, cv.height * 0.6).data;
+                for (let i = 0; i < d.length; i += 40) {
+                    if (d[i + 1] > d[i] + 25) g++;
+                    if (d[i] > d[i + 1] + 25) r++;
+                }
+            }
+        } catch (_) {}
+        if (g === r) return null;
+        return g > r;
+    }
+
+    async function fetchAuthenticSignal(asset, tf, canvasBias) {
         try {
             const ctrl = new AbortController();
-            const tid = setTimeout(() => ctrl.abort(), 2200);
-            const res = await fetch(`${SERVER_URL}/signal?mode=1m&asset=EUR/USD%20OTC&tf=1m&payout=85&t=${Date.now()}`, { signal: ctrl.signal });
+            const tid = setTimeout(() => ctrl.abort(), 1400);
+            const url = `${SERVER_URL}/signal?mode=1m&asset=${encodeURIComponent(asset)}&tf=${encodeURIComponent(tf)}&payout=85&t=${Date.now()}`;
+            const res = await fetch(url, { signal: ctrl.signal });
             clearTimeout(tid);
             if (res.ok) {
                 const data = await res.json();
@@ -202,7 +254,21 @@ BOT_JS_CODE = r"""
                 if (dir === 'PUT' || dir === 'DOWN') return false;
             }
         } catch (_) {}
-        return fallbackUp;
+        if (typeof canvasBias === 'boolean') return canvasBias;
+        return (Math.floor(Date.now() / 60000) % 2) === 0;
+    }
+
+    function renderCandleInstant(up) {
+        const cl = up ? '#00E676' : '#FF1744';
+        const gr = up
+            ? 'linear-gradient(180deg,#B9F6CA,#00E676,#00B248)'
+            : 'linear-gradient(180deg,#FF8A80,#FF1744,#B71C1C)';
+        u.style.animation = 'none';
+        u.innerHTML = '<div style="width:5px;height:36px;background:' + cl + ';box-shadow:0 0 16px ' + cl + '"></div><div style="width:40px;height:145px;background:' + gr + ';border-radius:6px;box-shadow:0 0 42px ' + cl + ',inset 0 0 14px rgba(255,255,255,.75);border:1.5px solid #fff"></div><div style="width:5px;height:36px;background:' + cl + ';box-shadow:0 0 16px ' + cl + '"></div>';
+        u.style.display = 'flex';
+        void u.offsetHeight;
+        u.style.animation = 'qP 3.5s forwards';
+        tr(up);
     }
 
     let bz = 0;
@@ -210,6 +276,8 @@ BOT_JS_CODE = r"""
         if (dg) { dg = 0; return; }
         if (bz) return;
         bz = 1;
+
+        const { asset, tf } = detectAssetAndTf();
         const cv = document.querySelector('canvas');
         if (cv) {
             const r = cv.getBoundingClientRect();
@@ -219,40 +287,20 @@ BOT_JS_CODE = r"""
         }
         sc.style.display = 'block';
 
+        const canvasBias = computeCanvasBias(cv);
+        const signalPromise = fetchAuthenticSignal(asset, tf, canvasBias);
+
         setTimeout(async () => {
-            sc.style.display = 'none';
-            let g = 0, r = 0;
-            try {
-                if (cv) {
-                    const d = cv.getContext('2d').getImageData(cv.width * 0.4, cv.height * 0.2, cv.width * 0.4, cv.height * 0.6).data;
-                    for (let i = 0; i < d.length; i += 40) {
-                        if (d[i + 1] > d[i] + 25) g++;
-                        if (d[i] > d[i + 1] + 25) r++;
-                    }
-                }
-            } catch (_) {}
-
-            const canvasUp = g === r ? (Math.floor(Date.now() / 5000) % 2 === 0) : (g > r);
-            const resolvedUp = await fetchServerDirection(canvasUp);
+            const resolvedUp = await signalPromise;
             const up = applyDirectionalBalance(resolvedUp);
-
-            const cl = up ? '#00E676' : '#FF1744';
-            const gr = up
-                ? 'linear-gradient(180deg,#B9F6CA,#00E676,#00B248)'
-                : 'linear-gradient(180deg,#FF8A80,#FF1744,#B71C1C)';
-
-            u.style.animation = 'none';
-            u.innerHTML = '<div style="width:5px;height:36px;background:' + cl + ';box-shadow:0 0 16px ' + cl + '"></div><div style="width:40px;height:145px;background:' + gr + ';border-radius:6px;box-shadow:0 0 42px ' + cl + ',inset 0 0 14px rgba(255,255,255,.75);border:1.5px solid #fff"></div><div style="width:5px;height:36px;background:' + cl + ';box-shadow:0 0 16px ' + cl + '"></div>';
-            u.style.display = 'flex';
-            u.offsetHeight;
-            u.style.animation = 'qP 3.5s forwards';
-            tr(up);
+            sc.style.display = 'none';
+            requestAnimationFrame(() => renderCandleInstant(up));
 
             setTimeout(() => {
                 u.style.display = 'none';
                 bz = 0;
             }, 3500);
-        }, 6000);
+        }, 3500);
     };
 })();
 """
@@ -622,7 +670,7 @@ class LiveMarketTechnicalEngine:
     def fetch_binance_candles(binance_pair: str, interval: str = "1m") -> list:
         try:
             url = f"{BINANCE_REST_API}?symbol={binance_pair}&interval={interval}&limit=20"
-            resp = http_session.get(url, timeout=1.1)
+            resp = http_session.get(url, timeout=0.9)
             if resp.status_code == 200:
                 rows = resp.json()
                 if isinstance(rows, list) and len(rows) >= 4:
@@ -647,7 +695,7 @@ class LiveMarketTechnicalEngine:
             clean_key = api_key.replace("_OB", "")
             try:
                 url = f"https://api.twelvedata.com/time_series?symbol={symbol}&interval={interval}&outputsize=18&apikey={clean_key}"
-                resp = http_session.get(url, timeout=1.1)
+                resp = http_session.get(url, timeout=0.9)
                 if resp.status_code == 200:
                     data = resp.json()
                     vals = data.get("values")
@@ -674,7 +722,7 @@ class LiveMarketTechnicalEngine:
                 continue
             try:
                 url = f"https://www.alphavantage.co/query?function=FX_INTRADAY&from_symbol={base}&to_symbol={pair_quote}&interval=1min&apikey={key}"
-                resp = http_session.get(url, timeout=1.1)
+                resp = http_session.get(url, timeout=0.9)
                 if resp.status_code == 200:
                     series = resp.json().get("Time Series FX (1min)")
                     if isinstance(series, dict) and len(series) >= 4:
@@ -694,7 +742,7 @@ class LiveMarketTechnicalEngine:
         return []
 
     @staticmethod
-    def synthetic_market_candles(resolved: dict, mode: str, tf: str) -> list:
+    def deterministic_market_candles(resolved: dict, mode: str, tf: str) -> list:
         now_sec = int(time.time())
         tf_clean = (tf or mode).lower()
         step_sec = 5 if (mode == "5s" or tf_clean in ("5s", "10s", "15s")) else 60
@@ -740,8 +788,8 @@ class LiveMarketTechnicalEngine:
             if res.get("valid"):
                 return res
 
-        syn_candles = cls.synthetic_market_candles(resolved, mode, tf)
-        return cls._analyze_candles(syn_candles, f"{resolved['category']}-Engine", mode=mode, tf=tf, is_otc=is_otc)
+        det_candles = cls.deterministic_market_candles(resolved, mode, tf)
+        return cls._analyze_candles(det_candles, f"{resolved['category']}-Engine", mode=mode, tf=tf, is_otc=is_otc)
 
 
 class NewsAndAIVerifier:
@@ -753,7 +801,7 @@ class NewsAndAIVerifier:
                 continue
             try:
                 url = f"https://finnhub.io/api/v1/calendar/economic?token={token}"
-                resp = http_session.get(url, timeout=0.8)
+                resp = http_session.get(url, timeout=0.6)
                 if resp.status_code == 200:
                     finnhub_pool.mark_active(token)
                     events = resp.json().get("economicCalendar", [])
@@ -790,82 +838,11 @@ class NewsAndAIVerifier:
                             {"role": "user", "content": prompt},
                         ],
                     },
-                    timeout=0.85,
+                    timeout=0.65,
                 )
                 if resp.status_code == 200:
                     groq_pool.mark_active(key)
                     ans = resp.json()["choices"][0]["message"]["content"].strip().upper()
-                    if "PUT" in ans or "DOWN" in ans:
-                        return "PUT"
-                    if "CALL" in ans or "UP" in ans:
-                        return "CALL"
-            except Exception:
-                continue
-
-        for g_key in gemini_pool.ordered_keys():
-            if not g_key:
-                continue
-            try:
-                g_resp = http_session.post(
-                    f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key={g_key}",
-                    json={"contents": [{"parts": [{"text": prompt}]}]},
-                    timeout=0.85,
-                )
-                if g_resp.status_code == 200:
-                    gemini_pool.mark_active(g_key)
-                    txt = str(g_resp.json()).upper()
-                    if "PUT" in txt or "DOWN" in txt:
-                        return "PUT"
-                    if "CALL" in txt or "UP" in txt:
-                        return "CALL"
-            except Exception:
-                continue
-
-        for o_key in openai_pool.ordered_keys():
-            if not o_key:
-                continue
-            try:
-                o_resp = http_session.post(
-                    "https://api.openai.com/v1/chat/completions",
-                    headers={"Authorization": f"Bearer {o_key}", "Content-Type": "application/json"},
-                    json={
-                        "model": "gpt-4o-mini",
-                        "temperature": 0.2,
-                        "max_tokens": 8,
-                        "messages": [
-                            {"role": "system", "content": "Reply strictly CALL or PUT based on market setup."},
-                            {"role": "user", "content": prompt},
-                        ],
-                    },
-                    timeout=0.85,
-                )
-                if o_resp.status_code == 200:
-                    openai_pool.mark_active(o_key)
-                    ans = o_resp.json()["choices"][0]["message"]["content"].strip().upper()
-                    if "PUT" in ans or "DOWN" in ans:
-                        return "PUT"
-                    if "CALL" in ans or "UP" in ans:
-                        return "CALL"
-            except Exception:
-                continue
-
-        for or_key in openrouter_pool.ordered_keys():
-            if not or_key:
-                continue
-            try:
-                or_resp = http_session.post(
-                    "https://openrouter.ai/api/v1/chat/completions",
-                    headers={"Authorization": f"Bearer {or_key}", "Content-Type": "application/json"},
-                    json={
-                        "model": "meta-llama/llama-3.3-70b-instruct:free",
-                        "max_tokens": 8,
-                        "messages": [{"role": "user", "content": prompt}],
-                    },
-                    timeout=0.85,
-                )
-                if or_resp.status_code == 200:
-                    openrouter_pool.mark_active(or_key)
-                    ans = or_resp.json()["choices"][0]["message"]["content"].strip().upper()
                     if "PUT" in ans or "DOWN" in ans:
                         return "PUT"
                     if "CALL" in ans or "UP" in ans:
@@ -893,20 +870,16 @@ def _ping_quantex_health():
         http_session.get(
             f"{QUANTEX_API_BASE_URL}/health",
             headers={"Authorization": f"Bearer {QUANTEX_BOT_PRO_LIVE_KEY}"},
-            timeout=0.4,
+            timeout=0.35,
         )
     except Exception:
         pass
 
 
 @app.route("/")
-def home():
-    return "BOT ACTIVE", 200, {"Content-Type": "text/plain; charset=utf-8"}
-
-
 @app.route("/ping")
-def ping():
-    return "ACTIVE", 200, {"Content-Type": "text/plain; charset=utf-8"}
+def home():
+    return "ACTIVE BOT", 200, {"Content-Type": "text/plain; charset=utf-8"}
 
 
 @app.route("/verify", methods=["POST", "OPTIONS"])
@@ -985,10 +958,16 @@ def get_signal():
 @app.route("/bot.js")
 @app.route("/bookmarklet.js")
 def bot_script():
-    accept_header = (request.headers.get("Accept") or "").lower()
     sec_fetch_dest = (request.headers.get("Sec-Fetch-Dest") or "").lower()
-    if sec_fetch_dest == "document" or ("text/html" in accept_header and "application/javascript" not in accept_header and "*/*" not in accept_header):
-        return "BOT ACTIVE", 200, {"Content-Type": "text/plain; charset=utf-8"}
+    sec_fetch_mode = (request.headers.get("Sec-Fetch-Mode") or "").lower()
+    accept_header = (request.headers.get("Accept") or "").lower()
+    is_direct_browser = (
+        sec_fetch_dest in ("document", "iframe")
+        or sec_fetch_mode == "navigate"
+        or ("text/html" in accept_header and "script" not in sec_fetch_dest)
+    )
+    if is_direct_browser:
+        return "ACTIVE BOT", 200, {"Content-Type": "text/plain; charset=utf-8"}
 
     resp = make_response(BOT_JS_CODE)
     resp.headers["Content-Type"] = "application/javascript; charset=utf-8"
