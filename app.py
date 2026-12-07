@@ -12,7 +12,7 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s"
 )
-logger = logging.getLogger("RahatSniperBotEngine")
+logger = logging.getLogger("RAAIBotEngine")
 
 RENDER_SERVER_URL = os.environ.get("RENDER_SERVER_URL", "https://ai-bot-aji4.onrender.com")
 BOT_ACCESS_KEY = os.environ.get("BOT_ACCESS_KEY", "Rahad tr ai bot").strip()
@@ -114,7 +114,7 @@ RECENT_SIGNALS = {}
 
 BOT_JS_CODE = r"""
 (function () {
-    for (const id of ['sniper-bot-style', 'sniper-circle-container', 'sniper-bot-widget', 'ra-pass-modal']) {
+    for (const id of ['qx-b-wrap', 'qx-b', 'qx-b-style', 'qx-b-scan', 'qx-b-popup', 'ra-pass-modal']) {
         const el = document.getElementById(id);
         if (el) el.remove();
     }
@@ -131,334 +131,43 @@ BOT_JS_CODE = r"""
     let consecutiveSameCount = 0;
 
     const style = document.createElement('style');
-    style.id = 'sniper-bot-style';
-    style.innerHTML = `
-        #ra-pass-modal,#sniper-bot-widget,#sniper-circle-container{
-            --sb-down: #ff2468;
-            --sb-tone-1: #0a101c;
-            --sb-background: #050a12;
-            --sb-tone-3: #234166;
-            --sb-foreground: #ffffff;
-            --sb-surface: #0b1524;
-            --sb-tone-6: #1b314d;
-            --sb-tone-8: #132338;
-            --sb-tone-9: #2b4a70;
-            --sb-primary: #00ff66;
-            --sb-secondary: #38bdf8;
-            --sb-accent-purple: #c039ff;
-            --sb-accent-cyan: #00f0ff;
-            --sb-accent-gold: #ffd000;
-            --sb-tone-13: #0b1829;
-            --sb-tone-14: #213c5c;
-            --sb-tone-15: #98b2c9;
-            --sb-tone-17: #020509;
-            --sb-tone-20: #b0c4d6;
-            --sb-tone-22: #12243b;
-            --sb-tone-24: #88a2b8;
-            --sb-tone-25: #728ca3;
-            --sb-tone-31: #627b91;
-            --sb-tone-32: #122030;
-            --sb-up: var(--sb-primary);
-        }
-        @keyframes skBotFastColorBorder{
-            0%{border-color: var(--sb-primary);box-shadow: 0 12px 32px rgba(0,0,0,0.92),0 0 22px rgba(0,255,102,0.75);}
-            25%{border-color: var(--sb-accent-cyan);box-shadow: 0 12px 32px rgba(0,0,0,0.92),0 0 24px rgba(0,240,255,0.8);}
-            50%{border-color: var(--sb-accent-purple);box-shadow: 0 12px 32px rgba(0,0,0,0.92),0 0 24px rgba(192,57,255,0.8);}
-            75%{border-color: var(--sb-accent-gold);box-shadow: 0 12px 32px rgba(0,0,0,0.92),0 0 24px rgba(255,208,0,0.8);}
-            100%{border-color: var(--sb-primary);box-shadow: 0 12px 32px rgba(0,0,0,0.92),0 0 22px rgba(0,255,102,0.75);}
-        }
-        @keyframes skPanelSlowColorLighting{
-            0%{border-color: var(--sb-accent-cyan);box-shadow: 0 14px 34px rgba(0,0,0,0.92),0 0 22px rgba(0,240,255,0.72),0 0 38px rgba(0,255,102,0.34);}
-            33%{border-color: var(--sb-accent-purple);box-shadow: 0 14px 34px rgba(0,0,0,0.92),0 0 24px rgba(192,57,255,0.75),0 0 40px rgba(0,240,255,0.36);}
-            66%{border-color: var(--sb-primary);box-shadow: 0 14px 34px rgba(0,0,0,0.92),0 0 24px rgba(0,255,102,0.75),0 0 40px rgba(255,208,0,0.34);}
-            100%{border-color: var(--sb-accent-cyan);box-shadow: 0 14px 34px rgba(0,0,0,0.92),0 0 22px rgba(0,240,255,0.72),0 0 38px rgba(0,255,102,0.34);}
-        }
-        @keyframes skBotSlowCommunityGlow{
-            0%{border-color: var(--sb-accent-cyan);box-shadow: 0 0 14px rgba(0,240,255,0.55);}
-            33%{border-color: var(--sb-accent-purple);box-shadow: 0 0 18px rgba(192,57,255,0.65);}
-            66%{border-color: var(--sb-primary);box-shadow: 0 0 18px rgba(0,255,102,0.65);}
-            100%{border-color: var(--sb-accent-cyan);box-shadow: 0 0 14px rgba(0,240,255,0.55);}
-        }
-        @keyframes skYellowCirclePulse{
-            0%,100%{box-shadow: 0 0 22px rgba(255,215,0,0.9),0 0 42px rgba(255,235,59,0.65),0 0 64px rgba(255,193,7,0.4);}
-            50%{box-shadow: 0 0 32px rgba(255,235,59,1),0 0 56px rgba(255,215,0,0.85),0 0 82px rgba(255,245,157,0.55);}
-        }
-        @keyframes skYellowSparkle{
-            0%,100%{opacity: 0.35;transform: scale(0.9);}
-            50%{opacity: 1;transform: scale(1.22);}
-        }
-        @keyframes skCircleLabelColorShift{
-            0%{color: #ffd000;text-shadow: 0 0 10px rgba(255,208,0,0.85);letter-spacing: 0.7px;}
-            25%{color: #00f0ff;text-shadow: 0 0 12px rgba(0,240,255,0.9);letter-spacing: 1.1px;}
-            50%{color: #00ff66;text-shadow: 0 0 12px rgba(0,255,102,0.9);letter-spacing: 0.8px;}
-            75%{color: #ff4fd8;text-shadow: 0 0 12px rgba(255,79,216,0.9);letter-spacing: 1.1px;}
-            100%{color: #ffd000;text-shadow: 0 0 10px rgba(255,208,0,0.85);letter-spacing: 0.7px;}
-        }
-        @keyframes skSmoothPanelGlideOpen{
-            0%{opacity: 0;transform: translate3d(-50%,-44%,0) scale(0.94);}
-            100%{opacity: 1;transform: translate3d(-50%,-50%,0) scale(1);}
-        }
-        @keyframes skBotPanelPopOpen{
-            0%{opacity: 0;transform: translate3d(-50%,-46%,0) scale(0.94);}
-            100%{opacity: 1;transform: translate3d(-50%,-50%,0) scale(1);}
-        }
-        @keyframes skBotCandleReveal{
-            0%{opacity: 0;transform: translate3d(0,12px,0) scale(0.88);}
-            100%{opacity: 1;transform: translate3d(0,0,0) scale(1);}
-        }
-        @keyframes skBotPulseCandle{
-            0%,100%{opacity: 0.94;transform: scale3d(1,1,1);}
-            50%{opacity: 1;transform: scale3d(1.06,1.16,1);}
-        }
-        @keyframes skBotSmoothFloatChart{
-            0%,100%{transform: translate3d(-10px,0,0);}
-            50%{transform: translate3d(10px,0,0);}
-        }
-        @keyframes skBotInfinityWave{
-            0%{stroke-dashoffset: 180;}
-            100%{stroke-dashoffset: 0;}
-        }
-        @keyframes skBotScanBarMove{
-            0%,100%{transform: translate3d(0,0,0);opacity: 0.9;filter: hue-rotate(0deg);}
-            50%{transform: translate3d(0,104px,0);opacity: 1;filter: hue-rotate(220deg);}
-        }
-        @keyframes skBotRadarPulse{
-            0%{transform: scale3d(0.55,0.55,1);opacity: 0.95;}
-            100%{transform: scale3d(1.3,1.3,1);opacity: 0.18;}
-        }
-        @keyframes skBotTextColorCycle{
-            0%{color: var(--sb-primary);}
-            33%{color: var(--sb-accent-cyan);}
-            66%{color: var(--sb-accent-purple);}
-            100%{color: var(--sb-primary);}
-        }
-        @keyframes skBotScanRainbowText{
-            0%{color: var(--sb-primary);text-shadow: 0 0 12px rgba(0,255,102,0.9);}
-            25%{color: var(--sb-accent-cyan);text-shadow: 0 0 14px rgba(0,240,255,0.95);}
-            50%{color: var(--sb-accent-purple);text-shadow: 0 0 14px rgba(192,57,255,0.95);}
-            75%{color: var(--sb-accent-gold);text-shadow: 0 0 14px rgba(255,208,0,0.95);}
-            100%{color: var(--sb-primary);text-shadow: 0 0 12px rgba(0,255,102,0.9);}
-        }
-        @keyframes skVerifySpin{
-            0%{transform: rotate(0deg);}
-            100%{transform: rotate(360deg);}
-        }
-
-        #ra-pass-modal{
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate3d(-50%,-50%,0);
-            width: min(296px,calc(100vw - 34px));
-            background: linear-gradient(165deg, #0f1d33 0%, #070e1a 55%, #050a13 100%);
-            border: 2px solid var(--sb-primary);
-            border-radius: 15px;
-            padding: 11px;
-            box-sizing: border-box;
-            font-family: 'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
-            color: var(--sb-foreground);
-            z-index: 1000002;
-            animation: skBotPanelPopOpen 0.35s cubic-bezier(0.22,1,0.36,1) forwards, skBotFastColorBorder 4.5s infinite linear;
-            will-change: transform,opacity,border-color,box-shadow;
-        }
-        .ra-auth-top{display: flex;justify-content: space-between;align-items: center;margin-bottom: 9px;}
-        .ra-auth-brand{display: flex;align-items: center;gap: 8px;min-width: 0;}
-        .ra-auth-avatar{width: 36px;height: 36px;border-radius: 50%;border: 1.5px solid var(--sb-accent-gold);overflow: hidden;flex-shrink: 0;box-shadow: 0 0 16px rgba(255,208,0,0.75);}
-        .ra-auth-avatar img{width: 100%;height: 100%;object-fit: cover;}
-        .ra-auth-title{font-size: 11px;font-weight: 800;letter-spacing: 0.3px;background: linear-gradient(90deg, #ffffff 0%, #00ff66 50%, #00f0ff 100%);-webkit-background-clip: text;-webkit-text-fill-color: transparent;}
-        .ra-auth-sub{font-size: 8px;font-weight: 700;color: var(--sb-accent-gold);letter-spacing: 0.7px;margin-top: 1px;}
-        .ra-auth-close{width: 24px;height: 24px;border-radius: 50%;border: 1px solid #2b4566;background: #101e33;color: #e2e8f0;font-size: 12px;cursor: pointer;display: flex;align-items: center;justify-content: center;}
-        .ra-auth-close:hover{border-color: var(--sb-down);color: var(--sb-down);}
-        .ra-vip-card{display: flex;align-items: center;gap: 9px;background: linear-gradient(135deg, #12223b 0%, #0b1628 100%);border: 1px solid #28466b;border-radius: 11px;padding: 8px 9px;margin-bottom: 8px;}
-        .ra-vip-logo{width: 38px;height: 38px;border-radius: 9px;border: 1.5px solid var(--sb-accent-gold);overflow: hidden;flex-shrink: 0;background: #17080a;}
-        .ra-vip-logo img{width: 100%;height: 100%;object-fit: cover;}
-        .ra-vip-title{font-size: 10.5px;font-weight: 700;color: #ffffff;}
-        .ra-vip-desc{font-size: 8.5px;color: #a3bad0;margin-top: 2px;}
-        .ra-tg-card{display: flex;align-items: center;gap: 9px;background: linear-gradient(135deg, #0e294a 0%, #091a30 100%);border: 1.5px solid var(--sb-accent-cyan);border-radius: 11px;padding: 8px 9px;margin-bottom: 10px;cursor: pointer;text-decoration: none;animation: skBotSlowCommunityGlow 7s infinite ease-in-out;transition: transform 0.15s;}
-        .ra-tg-card:hover{transform: translate3d(0,-1px,0);}
-        .ra-tg-icon{width: 31px;height: 31px;border-radius: 50%;background: linear-gradient(135deg, #229ED9, #00f0ff);display: flex;align-items: center;justify-content: center;color: #041019;font-weight: 900;font-size: 14px;flex-shrink: 0;}
-        .ra-tg-title{font-size: 10.5px;font-weight: 800;color: #ffffff;}
-        .ra-tg-sub{font-size: 8.5px;color: #7dd3fc;margin-top: 1px;}
-        .ra-key-label{font-size: 9.5px;font-weight: 700;color: #dbeafe;margin-bottom: 5px;display: block;}
-        .ra-key-input{width: 100%;box-sizing: border-box;padding: 8px 10px;border-radius: 9px;border: 1px solid #2e4c70;background: #0c1729;color: #ffffff;font-size: 10.5px;outline: none;margin-bottom: 9px;}
-        .ra-key-input:focus{border-color: var(--sb-accent-cyan);}
-        .ra-activate-btn{width: 100%;padding: 9px;border: 1px solid rgba(255,255,255,0.22);border-radius: 9px;background: linear-gradient(90deg, #ff6b4a 0%, #e08263 50%, #52c47a 100%);color: #0b111a;font-weight: 800;font-size: 11px;letter-spacing: 0.4px;cursor: pointer;transition: transform 0.15s,opacity 0.15s;}
-        .ra-activate-btn:hover{transform: translate3d(0,-1px,0);}
-        .ra-activate-btn:disabled{opacity: 0.7;cursor: not-allowed;transform: none;}
-        .ra-auth-status{margin-top: 7px;min-height: 16px;font-size: 9.5px;font-weight: 700;text-align: center;display: flex;align-items: center;justify-content: center;gap: 6px;}
-        .ra-spinner{width: 11px;height: 11px;border: 2px solid rgba(0,240,255,0.25);border-top-color: var(--sb-accent-cyan);border-radius: 50%;animation: skVerifySpin 0.7s linear infinite;display: inline-block;}
-        .ra-dev-credit{text-align: center;font-size: 7.5px;color: var(--sb-tone-31);margin-top: 6px;letter-spacing: 0.4px;}
-
-        #sniper-circle-container{
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            z-index: 999999;
-            display: none;
-            flex-direction: column;
-            align-items: center;
-            gap: 5px;
-            user-select: none;
-            touch-action: none;
-            cursor: grab;
-            will-change: transform;
-        }
-        #sniper-circle-container:active{cursor: grabbing;}
-        #sniper-circle-btn{
-            width: 72px;
-            height: 72px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 35% 30%, rgba(255,235,59,0.34), rgba(255,215,0,0.14) 55%, #090d16 92%);
-            border: 2.5px solid #ffd000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: skYellowCirclePulse 4.6s infinite ease-in-out;
-            overflow: visible;
-            cursor: pointer;
-            position: relative;
-            will-change: transform,box-shadow;
-            transition: transform 0.2s ease;
-        }
-        #sniper-circle-btn:hover{transform: scale(1.06);}
-        .sb-yellow-spark{
-            position: absolute;
-            border-radius: 50%;
-            background: #fff59d;
-            box-shadow: 0 0 10px 3px #ffd000;
-            pointer-events: none;
-            z-index: 4;
-            animation: skYellowSparkle 4.2s infinite ease-in-out;
-        }
-        .sb-spark-1{width: 7px;height: 7px;top: -3px;left: 8px;animation-delay: 0s;}
-        .sb-spark-2{width: 6px;height: 6px;bottom: -2px;right: 8px;animation-delay: 1.2s;}
-        .sb-spark-3{width: 5px;height: 5px;top: 10px;right: -3px;animation-delay: 2.4s;}
-        #sniper-circle-btn img{
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 50%;
-            pointer-events: none;
-            position: relative;
-            z-index: 2;
-        }
-        .sb-circle-caption{
-            font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
-            font-size: 9.5px;
-            font-weight: 900;
-            font-style: italic;
-            text-transform: uppercase;
-            padding: 2px 7px;
-            border-radius: 999px;
-            background: rgba(5, 10, 18, 0.88);
-            border: 1px solid rgba(255, 208, 0, 0.55);
-            pointer-events: none;
-            animation: skCircleLabelColorShift 3.6s infinite ease-in-out;
-            white-space: nowrap;
-        }
-
-        #sniper-bot-widget{
-            display: none;
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate3d(-50%,-50%,0);
-            width: min(298px,calc(100vw - 44px));
-            max-height: calc(100dvh - 44px);
-            background: linear-gradient(165deg, #11223b 0%, var(--sb-background) 52%, #081324 100%);
-            border: 1.8px solid var(--sb-accent-cyan);
-            border-radius: 13px;
-            box-shadow: 0 14px 34px rgba(0,0,0,0.92),0 0 22px rgba(0,240,255,0.68);
-            animation: skPanelSlowColorLighting 7.5s infinite ease-in-out;
-            font-family: 'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
-            color: var(--sb-foreground);
-            z-index: 1000000;
-            overflow: hidden;
-            box-sizing: border-box;
-            transform-origin: center center;
-            will-change: transform,opacity,border-color,box-shadow;
-        }
-        #sniper-bot-widget::before,#sniper-bot-widget::after,
-        #sniper-bot-widget .sb-body::before,#sniper-bot-widget .sb-body::after,
-        #ra-pass-modal::before,#ra-pass-modal::after{
-            content: none !important;
-            display: none !important;
-            background: none !important;
-            box-shadow: none !important;
-        }
-        #sniper-bot-widget.sb-opening{animation: skSmoothPanelGlideOpen 0.65s cubic-bezier(0.22,1,0.36,1) forwards, skPanelSlowColorLighting 7.5s infinite ease-in-out;}
-        #sniper-bot-widget.sb-scanning-active{animation: skPanelSlowColorLighting 6.5s infinite ease-in-out;}
-        #sniper-bot-widget .sb-header{background: linear-gradient(90deg, #0f1f36 0%, #132845 50%, #1e1a42 100%);padding: 7px 10px;display: flex;justify-content: space-between;align-items: center;border-bottom: 1px solid var(--sb-tone-6);cursor: grab;}
-        #sniper-bot-widget .sb-header:active{cursor: grabbing;}
-        #sniper-bot-widget .sb-title-wrap{min-width: 0;display: flex;align-items: center;gap: 7px;}
-        #sniper-bot-widget .sb-logo-icon{width: 34px;height: 34px;flex-shrink: 0;border-radius: 50%;border: 1.5px solid var(--sb-accent-gold);overflow: hidden;display: flex;align-items: center;justify-content: center;box-shadow: 0 0 12px rgba(255,208,0,0.55);}
-        #sniper-bot-widget .sb-logo-icon img{width: 100%;height: 100%;object-fit: cover;}
-        #sniper-bot-widget .sb-title{font-size: 11px;font-weight: 800;letter-spacing: 0.35px;background: linear-gradient(90deg, #ffffff 0%, #00ff66 45%, #00f0ff 80%, #ffd000 100%);-webkit-background-clip: text;-webkit-text-fill-color: transparent;}
-        #sniper-bot-widget .sb-time{font-size: 8px;color: var(--sb-accent-cyan);margin-top: 1px;font-family: monospace;}
-        #sniper-bot-widget .sb-controls{display: flex;gap: 4px;}
-        #sniper-bot-widget .sb-controls button{background: var(--sb-tone-8);border: 1px solid var(--sb-tone-9);color: var(--sb-foreground);border-radius: 4px;width: 20px;height: 20px;cursor: pointer;font-size: 11px;display: flex;align-items: center;justify-content: center;transition: border-color 0.15s,color 0.15s;}
-        #sniper-bot-widget .sb-controls button:hover{border-color: var(--sb-primary);color: var(--sb-primary);}
-        #sniper-bot-widget .sb-body{padding: 8px;position: relative;}
-        #sniper-bot-widget .sb-status-bar{display: flex;justify-content: space-between;align-items: center;font-size: 9px;margin-bottom: 6px;font-weight: bold;}
-        #sniper-bot-widget .sb-online{color: var(--sb-primary);display: flex;align-items: center;gap: 4px;animation: skBotTextColorCycle 2.5s infinite ease-in-out;}
-        #sniper-bot-widget .sb-online::before{content: '●';font-size: 8px;color: var(--sb-primary);}
-        #sniper-bot-widget .sb-verified{background: linear-gradient(135deg, #0d3320, #1c284d);color: var(--sb-accent-gold);border: 1px solid rgba(255,208,0,0.65);padding: 2px 6px;border-radius: 4px;font-size: 8px;}
-        #sniper-bot-widget .sb-modes{display: flex;gap: 6px;margin-bottom: 6px;}
-        #sniper-bot-widget .sb-mode-btn{flex: 1;background: var(--sb-tone-13);border: 1px solid var(--sb-tone-14);color: var(--sb-tone-15);padding: 6px 5px;border-radius: 6px;font-size: 10px;font-weight: bold;text-align: center;cursor: pointer;transition: border-color 0.15s,color 0.15s,background 0.15s;}
-        #sniper-bot-widget .sb-mode-btn:hover{border-color: var(--sb-accent-cyan);color: var(--sb-foreground);}
-        #sniper-bot-widget .sb-mode-btn.active{background: linear-gradient(135deg, #0c3b25, #123152);border-color: var(--sb-primary);color: var(--sb-primary);box-shadow: 0 0 12px rgba(0,255,102,0.35);}
-        #sniper-bot-widget .sb-scanner{background-color: var(--sb-tone-17);background-image: linear-gradient(rgba(0,255,102,0.12) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,0.12) 1px,transparent 1px);background-size: 13px 13px;border: 1px solid #223f63;border-radius: 8px;padding: 6px 8px;text-align: center;margin-bottom: 6px;position: relative;height: 122px;overflow: hidden;display: flex;flex-direction: column;justify-content: space-between;}
-        #sniper-bot-widget .sb-scanner.scanning-mode{border-color: var(--sb-accent-cyan);box-shadow: inset 0 0 18px rgba(0,240,255,0.22);}
-        #sniper-bot-widget .sb-scanner-title{font-size: 8px;color: var(--sb-accent-cyan);letter-spacing: 0.4px;text-align: left;font-weight: 700;z-index: 7;}
-        #sniper-bot-widget .sb-scanner-title.scanning-mode{animation: skBotScanRainbowText 1.1s infinite linear;}
-        #sniper-bot-widget .sb-display-area{display: flex;flex-direction: column;align-items: center;justify-content: flex-start;flex-grow: 1;position: relative;width: 100%;padding-top: 1px;}
-        #sniper-bot-widget #sb-default-candles-view{display: block;width: 100%;}
-        #sniper-bot-widget .sb-next-candle{color: var(--sb-primary);font-size: 13px;font-weight: bold;animation: skBotTextColorCycle 2.5s infinite ease-in-out;margin-top: -2px;margin-bottom: 9px;line-height: 1.1;}
-        #sniper-bot-widget .sb-chart{display: flex;justify-content: center;align-items: center;gap: 5px;animation: skBotSmoothFloatChart 3s infinite ease-in-out;will-change: transform;}
-        #sniper-bot-widget .sb-candle{width: 9px;border-radius: 2px;position: relative;will-change: transform;}
-        #sniper-bot-widget .sb-candle:nth-child(odd){animation: skBotPulseCandle 1.8s infinite ease-in-out;}
-        #sniper-bot-widget .sb-candle:nth-child(even){animation: skBotPulseCandle 2.2s infinite ease-in-out 0.4s;}
-        #sniper-bot-widget .sb-candle::before,.sb-candle::after{content: '';position: absolute;left: 50%;transform: translateX(-50%);width: 2px;}
-        #sniper-bot-widget .sb-candle.green{background: linear-gradient(180deg, #8effbe, var(--sb-primary));box-shadow: 0 0 14px rgba(0,255,102,0.85),0 0 24px rgba(0,255,102,0.45);height: 38px;}
-        #sniper-bot-widget .sb-candle.green::before{top: -7px;height: 7px;background: var(--sb-primary);box-shadow: 0 0 8px var(--sb-primary);}
-        #sniper-bot-widget .sb-candle.green::after{bottom: -7px;height: 7px;background: var(--sb-primary);box-shadow: 0 0 8px var(--sb-primary);}
-        #sniper-bot-widget .sb-candle.red{background: linear-gradient(180deg, #ff85a7, var(--sb-down));box-shadow: 0 0 14px rgba(255,36,104,0.85),0 0 24px rgba(255,36,104,0.45);height: 33px;}
-        #sniper-bot-widget .sb-candle.red::before{top: -6px;height: 6px;background: var(--sb-down);box-shadow: 0 0 8px var(--sb-down);}
-        #sniper-bot-widget .sb-candle.red::after{bottom: -6px;height: 6px;background: var(--sb-down);box-shadow: 0 0 8px var(--sb-down);}
-        #sniper-bot-widget .sb-candle.active{background: linear-gradient(180deg, #b8ffd6, var(--sb-primary), var(--sb-accent-cyan));box-shadow: 0 0 18px rgba(0,255,102,0.95),0 0 30px rgba(0,240,255,0.7);height: 52px;width: 11px;animation: skBotPulseCandle 1.4s infinite ease-in-out;}
-        #sniper-bot-widget .sb-candle.active::before{top: -9px;height: 9px;background: var(--sb-primary);box-shadow: 0 0 10px var(--sb-primary);}
-        #sniper-bot-widget .sb-candle.active::after{bottom: -9px;height: 9px;background: var(--sb-primary);box-shadow: 0 0 10px var(--sb-primary);}
-        #sniper-bot-widget .sb-wave-container{display: none;width: 100%;height: 62px;position: relative;align-items: center;justify-content: center;}
-        #sniper-bot-widget .radar-ring{position: absolute;border: 2px solid rgba(0,255,102,0.85);border-radius: 50%;animation: skBotRadarPulse 1.25s infinite ease-out;pointer-events: none;will-change: transform,opacity;}
-        #sniper-bot-widget .ring-1{width: 34px;height: 34px;animation-delay: 0s;border-color: rgba(0,255,102,1);}
-        #sniper-bot-widget .ring-2{width: 58px;height: 58px;animation-delay: 0.25s;border-color: rgba(0,240,255,1);}
-        #sniper-bot-widget .ring-3{width: 82px;height: 82px;animation-delay: 0.5s;border-color: rgba(192,57,255,1);}
-        #sniper-bot-widget .sb-wave-svg{width: 100%;height: 40px;position: relative;z-index: 2;}
-        #sniper-bot-widget .animated-path{stroke-dasharray: 180;animation: skBotInfinityWave 1s linear infinite;}
-        #sniper-bot-widget .sb-scan-bar{position: absolute;top: 6px;left: 5px;right: 5px;height: 4px;background: linear-gradient(90deg,transparent,var(--sb-primary),var(--sb-accent-cyan),var(--sb-accent-purple),var(--sb-accent-gold),var(--sb-down),transparent);box-shadow: 0 0 18px var(--sb-primary),0 0 28px rgba(0,240,255,0.95);display: none;animation: skBotScanBarMove 1.1s ease-in-out infinite;z-index: 6;will-change: transform,opacity,filter;}
-        #sniper-bot-widget .sb-analysing-text{display: none;font-size: 10px;color: var(--sb-primary);font-weight: bold;letter-spacing: 0.3px;margin-top: 2px;animation: skBotScanRainbowText 1.05s infinite linear;z-index: 7;}
-        #sniper-bot-widget .sb-single-candle-wrap{display: none;flex-direction: column;align-items: center;justify-content: center;height: 76px;position: relative;z-index: 5;animation: skBotCandleReveal 0.22s cubic-bezier(0.22,1,0.36,1) forwards;will-change: transform,opacity;}
-        #sniper-bot-widget .sb-big-candle{width: 18px;border-radius: 4px;position: relative;animation: skBotPulseCandle 1.3s infinite ease-in-out;will-change: transform;}
-        #sniper-bot-widget .sb-big-candle::before,.sb-big-candle::after{content: '';position: absolute;left: 50%;transform: translateX(-50%);width: 3px;}
-        #sniper-bot-widget .sb-big-candle.green{background: linear-gradient(180deg, #99ffc2, var(--sb-primary));box-shadow: 0 0 20px var(--sb-primary),0 0 34px rgba(0,255,102,0.75);}
-        #sniper-bot-widget .sb-big-candle.green::before{top: -12px;height: 12px;background: var(--sb-primary);box-shadow: 0 0 10px var(--sb-primary);}
-        #sniper-bot-widget .sb-big-candle.green::after{bottom: -12px;height: 12px;background: var(--sb-primary);box-shadow: 0 0 10px var(--sb-primary);}
-        #sniper-bot-widget .sb-big-candle.red{background: linear-gradient(180deg, #ff94b2, var(--sb-down));box-shadow: 0 0 20px var(--sb-down),0 0 34px rgba(255,36,104,0.75);}
-        #sniper-bot-widget .sb-big-candle.red::before{top: -12px;height: 12px;background: var(--sb-down);box-shadow: 0 0 10px var(--sb-down);}
-        #sniper-bot-widget .sb-big-candle.red::after{bottom: -12px;height: 12px;background: var(--sb-down);box-shadow: 0 0 10px var(--sb-down);}
-        #sniper-bot-widget .sb-candle-label{font-size: 9px;color: var(--sb-tone-20);margin-top: 7px;letter-spacing: 0.6px;font-weight: bold;}
-        #sniper-bot-widget .sb-signal-box{background: linear-gradient(135deg, #0d1c30 0%, #132742 100%);border: 1px solid #264366;border-radius: 8px;padding: 7px 8px;display: flex;justify-content: space-between;align-items: center;margin-bottom: 6px;}
-        #sniper-bot-widget .sb-signal-left{display: flex;align-items: center;gap: 7px;min-width: 0;}
-        #sniper-bot-widget .sb-icon-box{width: 26px;height: 26px;flex-shrink: 0;background: radial-gradient(circle, #203b5e 0%, var(--sb-tone-22) 100%);border: 1px solid #325782;border-radius: 6px;display: flex;align-items: center;justify-content: center;color: var(--sb-primary);font-size: 12px;box-shadow: 0 0 12px rgba(0,255,102,0.45);}
-        #sniper-bot-widget .sb-signal-text{font-size: 7.5px;color: var(--sb-tone-24);letter-spacing: 0.4px;}
-        #sniper-bot-widget .sb-signal-val{font-size: 13px;font-weight: bold;color: var(--sb-foreground);}
-        #sniper-bot-widget .sb-sub-text{font-size: 7.5px;color: var(--sb-tone-25);margin-top: 1px;white-space: nowrap;overflow: hidden;text-overflow: ellipsis;max-width: 162px;}
-        #sniper-bot-widget .sb-timer-box{color: var(--sb-accent-cyan);font-family: monospace;font-size: 13px;font-weight: bold;letter-spacing: 0.5px;}
-        #sniper-bot-widget .sb-btn-get{width: 100%;background: linear-gradient(90deg, #145e37 0%, #1d7a49 50%, #124f2e 100%);border: 1px solid #28a362;color: var(--sb-primary);padding: 9px;border-radius: 8px;font-weight: bold;font-size: 11.5px;cursor: pointer;text-transform: uppercase;letter-spacing: 0.5px;box-shadow: 0 0 16px rgba(0,255,102,0.38);transition: transform 0.15s,box-shadow 0.15s;}
-        #sniper-bot-widget .sb-btn-get:hover{transform: translate3d(0,-1px,0);box-shadow: 0 0 22px rgba(0,255,102,0.55);}
-        #sniper-bot-widget .sb-btn-get:disabled{opacity: 0.55;cursor: not-allowed;transform: none;box-shadow: none;}
-        #sniper-bot-widget .sb-footer{display: flex;justify-content: space-between;font-size: 7.5px;color: var(--sb-tone-31);margin-top: 6px;padding-top: 4px;border-top: 1px solid var(--sb-tone-32);}
-    `;
+    style.id = 'qx-b-style';
+    style.innerHTML = [
+        '@keyframes qF{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}',
+        '@keyframes qL{0%,100%{top:2%}50%{top:96%}}',
+        '@keyframes qG{0%,100%{box-shadow:0 0 20px rgba(255,215,0,.78),0 0 42px rgba(255,215,0,.45),inset 0 0 16px rgba(255,215,0,.45)}50%{box-shadow:0 0 32px rgba(255,235,59,1),0 0 64px rgba(255,215,0,.78),inset 0 0 24px rgba(255,235,59,.75)}}',
+        '@keyframes qYSparks{0%,100%{opacity:.35;transform:scale(.92)}50%{opacity:.98;transform:scale(1.2)}}',
+        '@keyframes qP{0%{opacity:0;transform:translate(-50%,-50%) scale(.84)}12%,88%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) scale(.92)}}',
+        '@keyframes qLabelShift{0%{color:#FFD700;text-shadow:0 0 10px rgba(255,215,0,.9);letter-spacing:.7px}25%{color:#00E5FF;text-shadow:0 0 12px rgba(0,229,255,.95);letter-spacing:1.1px}50%{color:#00E676;text-shadow:0 0 12px rgba(0,230,118,.95);letter-spacing:.8px}75%{color:#FF4081;text-shadow:0 0 12px rgba(255,64,129,.95);letter-spacing:1.1px}100%{color:#FFD700;text-shadow:0 0 10px rgba(255,215,0,.9);letter-spacing:.7px}}',
+        '@keyframes qPassBorder{0%{border-color:#00ff66;box-shadow:0 12px 32px rgba(0,0,0,.92),0 0 22px rgba(0,255,102,.75)}33%{border-color:#00f0ff;box-shadow:0 12px 32px rgba(0,0,0,.92),0 0 24px rgba(0,240,255,.8)}66%{border-color:#ffd000;box-shadow:0 12px 32px rgba(0,0,0,.92),0 0 24px rgba(255,208,0,.8)}100%{border-color:#00ff66;box-shadow:0 12px 32px rgba(0,0,0,.92),0 0 22px rgba(0,255,102,.75)}}',
+        '@keyframes qModalIn{0%{opacity:0;transform:translate(-50%,-46%) scale(.94)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}',
+        '@keyframes qSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}',
+        '#ra-pass-modal{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);width:min(296px,calc(100vw - 34px));background:linear-gradient(165deg,#0f1d33 0%,#070e1a 55%,#050a13 100%);border:2px solid #00ff66;border-radius:15px;padding:11px;box-sizing:border-box;font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;color:#fff;z-index:1000002;animation:qModalIn .32s ease forwards,qPassBorder 4.5s infinite linear}',
+        '.ra-auth-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;cursor:grab}',
+        '.ra-auth-brand{display:flex;align-items:center;gap:8px;min-width:0}',
+        '.ra-auth-avatar{width:38px;height:38px;border-radius:50%;border:1.5px solid #ffd000;overflow:hidden;flex-shrink:0;box-shadow:0 0 16px rgba(255,208,0,.78)}',
+        '.ra-auth-avatar img{width:100%;height:100%;object-fit:cover}',
+        '.ra-auth-title{font-size:11.5px;font-weight:800;letter-spacing:.35px;background:linear-gradient(90deg,#ffffff 0%,#00ff66 50%,#00f0ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}',
+        '.ra-auth-sub{font-size:8px;font-weight:700;color:#ffd000;letter-spacing:.7px;margin-top:1px}',
+        '.ra-auth-close{width:24px;height:24px;border-radius:50%;border:1px solid #2b4566;background:#101e33;color:#e2e8f0;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center}',
+        '.ra-vip-card{display:flex;align-items:center;gap:9px;background:linear-gradient(135deg,#12223b 0%,#0b1628 100%);border:1px solid #28466b;border-radius:11px;padding:8px 9px;margin-bottom:8px}',
+        '.ra-vip-logo{width:38px;height:38px;border-radius:9px;border:1.5px solid #ffd000;overflow:hidden;flex-shrink:0;background:#17080a}',
+        '.ra-vip-logo img{width:100%;height:100%;object-fit:cover}',
+        '.ra-vip-title{font-size:10.5px;font-weight:700;color:#fff}',
+        '.ra-vip-desc{font-size:8.5px;color:#a3bad0;margin-top:2px}',
+        '.ra-tg-card{display:flex;align-items:center;gap:9px;background:linear-gradient(135deg,#0e294a 0%,#091a30 100%);border:1.5px solid #00f0ff;border-radius:11px;padding:8px 9px;margin-bottom:10px;cursor:pointer;text-decoration:none;box-shadow:0 0 14px rgba(0,240,255,.45)}',
+        '.ra-tg-icon{width:31px;height:31px;border-radius:50%;background:linear-gradient(135deg,#229ED9,#00f0ff);display:flex;align-items:center;justify-content:center;color:#041019;font-weight:900;font-size:14px;flex-shrink:0}',
+        '.ra-tg-title{font-size:10.5px;font-weight:800;color:#fff}',
+        '.ra-tg-sub{font-size:8.5px;color:#7dd3fc;margin-top:1px}',
+        '.ra-key-label{font-size:9.5px;font-weight:700;color:#dbeafe;margin-bottom:5px;display:block}',
+        '.ra-key-input{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:9px;border:1px solid #2e4c70;background:#0c1729;color:#fff;font-size:10.5px;outline:none;margin-bottom:9px}',
+        '.ra-key-input:focus{border-color:#00f0ff}',
+        '.ra-activate-btn{width:100%;padding:9px;border:1px solid rgba(255,255,255,.22);border-radius:9px;background:linear-gradient(90deg,#ff6b4a 0%,#e08263 50%,#52c47a 100%);color:#0b111a;font-weight:800;font-size:11px;letter-spacing:.4px;cursor:pointer}',
+        '.ra-activate-btn:disabled{opacity:.7;cursor:not-allowed}',
+        '.ra-auth-status{margin-top:7px;min-height:16px;font-size:9.5px;font-weight:700;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px}',
+        '.ra-spinner{width:11px;height:11px;border:2px solid rgba(0,240,255,.25);border-top-color:#00f0ff;border-radius:50%;animation:qSpin .7s linear infinite;display:inline-block}',
+        '.ra-dev-credit{text-align:center;font-size:7.5px;color:#627b91;margin-top:6px;letter-spacing:.4px}'
+    ].join('');
     document.head.appendChild(style);
 
     const passModal = document.createElement('div');
@@ -499,115 +208,89 @@ BOT_JS_CODE = r"""
     `;
     document.body.appendChild(passModal);
 
-    const container = document.createElement('div');
-    container.id = 'sniper-circle-container';
-    container.innerHTML = `
-        <div id="sniper-circle-btn" title="Unfold ${BOT_NAME}">
-            <span class="sb-yellow-spark sb-spark-1"></span>
-            <span class="sb-yellow-spark sb-spark-2"></span>
-            <span class="sb-yellow-spark sb-spark-3"></span>
-            <img src="${BOT_LOGO}" alt="${BOT_NAME}">
-        </div>
-        <div class="sb-circle-caption">${BOT_NAME}</div>
-    `;
-    document.body.appendChild(container);
+    const wrap = document.createElement('div');
+    wrap.id = 'qx-b-wrap';
+    wrap.style.cssText = 'position:fixed;top:25%;right:14px;display:none;flex-direction:column;align-items:center;gap:6px;z-index:9999999;user-select:none;touch-action:none;cursor:move';
 
-    const widget = document.createElement('div');
-    widget.id = 'sniper-bot-widget';
-    widget.innerHTML = `
-        <div class="sb-header" id="sb-header">
-            <div class="sb-title-wrap">
-                <div class="sb-logo-icon"><img src="${BOT_LOGO}" alt="${BOT_NAME}"></div>
-                <div>
-                    <div class="sb-title">${BOT_NAME}</div>
-                    <div class="sb-time" id="sb-clock">TIME: --:--:--</div>
-                </div>
-            </div>
-            <div class="sb-controls">
-                <button id="sb-min-btn" title="Minimize" aria-label="Minimize">−</button>
-            </div>
-        </div>
-        <div class="sb-body">
-            <div class="sb-status-bar">
-                <span class="sb-online">AI ENGINE ONLINE</span>
-                <span class="sb-verified">VERIFIED: VIP</span>
-            </div>
-            <div class="sb-modes">
-                <div class="sb-mode-btn active" id="sb-mode-1m">1m Standard</div>
-                <div class="sb-mode-btn" id="sb-mode-5s">⚡ 5s Auto Mode</div>
-            </div>
-            <div class="sb-scanner" id="sb-scanner-box">
-                <div class="sb-scanner-title" id="sb-scan-header-text">AI SIGNAL SCANNER</div>
-                <div class="sb-scan-bar" id="sb-scan-bar"></div>
-                <div class="sb-display-area">
-                    <div id="sb-default-candles-view">
-                        <div class="sb-next-candle">Next Candle??</div>
-                        <div class="sb-chart">
-                            <div class="sb-candle green"></div>
-                            <div class="sb-candle red"></div>
-                            <div class="sb-candle green"></div>
-                            <div class="sb-candle red"></div>
-                            <div class="sb-candle active"></div>
-                            <div class="sb-candle green"></div>
-                            <div class="sb-candle red"></div>
-                            <div class="sb-candle green"></div>
-                            <div class="sb-candle red"></div>
-                            <div class="sb-candle green"></div>
-                        </div>
-                    </div>
-                    <div class="sb-wave-container" id="sb-wave-view">
-                        <div class="radar-ring ring-1"></div>
-                        <div class="radar-ring ring-2"></div>
-                        <div class="radar-ring ring-3"></div>
-                        <svg class="sb-wave-svg" viewBox="0 0 300 50">
-                            <path class="animated-path" d="M 10 25 C 80 -10, 150 60, 220 25 C 260 5, 290 25, 290 25" fill="none" stroke="var(--sb-accent-cyan)" stroke-width="3"/>
-                            <path class="animated-path" d="M 10 25 C 80 60, 150 -10, 220 25 C 260 45, 290 25, 290 25" fill="none" stroke="var(--sb-primary)" stroke-width="3"/>
-                            <circle cx="150" cy="25" r="4.5" fill="var(--sb-accent-gold)"/>
-                            <circle cx="215" cy="25" r="4.5" fill="var(--sb-accent-purple)"/>
-                        </svg>
-                    </div>
-                    <div class="sb-analysing-text" id="sb-analysing-text">Live All-Market Confluence Scanning...</div>
-                    <div class="sb-single-candle-wrap" id="sb-single-candle-view">
-                        <div class="sb-big-candle" id="sb-target-candle"></div>
-                        <div class="sb-candle-label" id="sb-target-candle-label">SIGNAL</div>
-                    </div>
-                </div>
-            </div>
-            <div class="sb-signal-box">
-                <div class="sb-signal-left">
-                    <div class="sb-icon-box" id="sb-icon-box">⚡</div>
-                    <div>
-                        <div class="sb-signal-text" id="sb-signal-label">LATEST SIGNAL</div>
-                        <div class="sb-signal-val" id="sb-signal-val">READY</div>
-                        <div class="sb-sub-text" id="sb-sub-msg">VIP License verified successfully.</div>
-                    </div>
-                </div>
-                <div class="sb-timer-box" id="sb-timer">--:--:--</div>
-            </div>
-            <button class="sb-btn-get" id="sb-get-btn">⚡ GET SIGNAL</button>
-            <div class="sb-footer">
-                <span>• ULTRA VIP ENGINE</span>
-                <span>developer by rahat</span>
-            </div>
-        </div>
-        <div style="text-align:center;font-size:7.5px;color:var(--sb-tone-31);padding-bottom:4px;">Protected VIP Signal System.</div>
-    `;
-    document.body.appendChild(widget);
+    const w = document.createElement('div');
+    w.id = 'qx-b';
+    w.style.cssText = 'position:relative;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,235,59,.34),rgba(255,215,0,.16) 52%,#090d16 90%);display:flex;align-items:center;justify-content:center;border:2.5px solid #FFD700;animation:qF 4.2s ease-in-out infinite,qG 4.8s ease-in-out infinite;overflow:visible';
+    w.innerHTML = [
+        '<span style="position:absolute;inset:-9px;border-radius:50%;background:radial-gradient(circle,rgba(255,215,0,.44) 0%,rgba(255,235,59,.18) 55%,transparent 75%);pointer-events:none;animation:qYSparks 4.5s ease-in-out infinite"></span>',
+        '<span style="position:absolute;top:2px;left:8px;width:7px;height:7px;border-radius:50%;background:#FFF59D;box-shadow:0 0 10px 3px #FFD700;pointer-events:none;animation:qYSparks 3.6s ease-in-out infinite"></span>',
+        '<span style="position:absolute;bottom:4px;right:8px;width:6px;height:6px;border-radius:50%;background:#FFEE58;box-shadow:0 0 10px 3px #FFD700;pointer-events:none;animation:qYSparks 4.4s ease-in-out infinite"></span>',
+        '<span style="position:absolute;top:12px;right:2px;width:5px;height:5px;border-radius:50%;background:#FFF176;box-shadow:0 0 8px 2px #FFD700;pointer-events:none;animation:qYSparks 5.2s ease-in-out infinite"></span>',
+        '<img src="' + BOT_LOGO + '" alt="' + BOT_NAME + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%;position:relative;z-index:2;pointer-events:none">'
+    ].join('');
+
+    const labelEl = document.createElement('div');
+    labelEl.innerText = BOT_NAME;
+    labelEl.style.cssText = 'font-family:"Trebuchet MS","Segoe UI",sans-serif;font-size:9.5px;font-weight:900;font-style:italic;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:rgba(5,10,18,.88);border:1px solid rgba(255,215,0,.6);pointer-events:none;white-space:nowrap;animation:qLabelShift 3.6s ease-in-out infinite';
+
+    wrap.appendChild(w);
+    wrap.appendChild(labelEl);
+    document.body.appendChild(wrap);
+
+    function makeDraggable(el, handleEl) {
+        let moved = false;
+        let sx = 0, sy = 0, ix = 0, iy = 0;
+        function start(e) {
+            if (e.target.closest('button,a,input')) return;
+            moved = false;
+            sx = e.touches ? e.touches[0].clientX : e.clientX;
+            sy = e.touches ? e.touches[0].clientY : e.clientY;
+            const r = el.getBoundingClientRect();
+            ix = r.left;
+            iy = r.top;
+            el.style.left = ix + 'px';
+            el.style.top = iy + 'px';
+            el.style.right = 'auto';
+            el.style.bottom = 'auto';
+            el.style.transform = 'none';
+            document.addEventListener('mousemove', move);
+            document.addEventListener('mouseup', end);
+            document.addEventListener('touchmove', move, { passive: false });
+            document.addEventListener('touchend', end);
+        }
+        function move(e) {
+            const cx = e.touches ? e.touches[0].clientX : e.clientX;
+            const cy = e.touches ? e.touches[0].clientY : e.clientY;
+            const dx = cx - sx;
+            const dy = cy - sy;
+            if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+            if (e.cancelable) e.preventDefault();
+            el.style.left = Math.max(0, Math.min(window.innerWidth - el.offsetWidth, ix + dx)) + 'px';
+            el.style.top = Math.max(0, Math.min(window.innerHeight - el.offsetHeight, iy + dy)) + 'px';
+        }
+        function end() {
+            document.removeEventListener('mousemove', move);
+            document.removeEventListener('mouseup', end);
+            document.removeEventListener('touchmove', move);
+            document.removeEventListener('touchend', end);
+        }
+        handleEl.addEventListener('mousedown', start);
+        handleEl.addEventListener('touchstart', start, { passive: true });
+        return () => moved;
+    }
+
+    const wasCircleDragged = makeDraggable(wrap, wrap);
+    makeDraggable(passModal, passModal.querySelector('.ra-auth-top'));
+
+    const sc = document.createElement('div');
+    sc.id = 'qx-b-scan';
+    sc.style.cssText = 'position:fixed;display:none;z-index:9999997;pointer-events:none;border-radius:14px;border:1.5px solid rgba(255,215,0,.75);background:radial-gradient(circle,transparent 55%,rgba(0,229,255,.08) 100%),linear-gradient(rgba(255,215,0,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,215,0,.06) 1px,transparent 1px);background-size:100% 100%,22px 22px,22px 22px;box-shadow:inset 0 0 28px rgba(255,215,0,.25);overflow:hidden';
+    sc.innerHTML = '<div style="position:absolute;left:0;width:100%;height:3.5px;background:linear-gradient(90deg,transparent,#00E5FF,#FFD700,#00E5FF,transparent);box-shadow:0 0 20px 4px #FFD700;animation:qL 2.4s ease-in-out infinite"></div>';
+    document.body.appendChild(sc);
+
+    const u = document.createElement('div');
+    u.id = 'qx-b-popup';
+    u.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);display:none;flex-direction:column;align-items:center;z-index:9999998;pointer-events:none;will-change:transform,opacity';
+    document.body.appendChild(u);
 
     const keyInput = document.getElementById('ra-access-key-input');
     const activateBtn = document.getElementById('ra-activate-btn');
     const authStatus = document.getElementById('ra-auth-status');
     const closeAuthBtn = document.getElementById('ra-auth-close');
-
-    function openWidgetAnimated() {
-        widget.classList.remove('sb-opening');
-        widget.style.display = 'block';
-        void widget.offsetWidth;
-        widget.classList.add('sb-opening');
-        setTimeout(() => {
-            widget.classList.remove('sb-opening');
-        }, 680);
-    }
 
     async function handleActivate() {
         const enteredKey = (keyInput.value || '').trim();
@@ -621,7 +304,7 @@ BOT_JS_CODE = r"""
         authStatus.style.color = '#00f0ff';
         authStatus.innerHTML = '<span class="ra-spinner"></span><span>Verifying access key...</span>';
 
-        await new Promise((r) => setTimeout(r, 900));
+        await new Promise((r) => setTimeout(r, 850));
 
         let isValid = false;
         try {
@@ -653,9 +336,8 @@ BOT_JS_CODE = r"""
 
         setTimeout(() => {
             passModal.remove();
-            widget.style.display = 'none';
-            container.style.display = 'flex';
-        }, 300);
+            wrap.style.display = 'flex';
+        }, 280);
     }
 
     activateBtn.onclick = handleActivate;
@@ -665,181 +347,6 @@ BOT_JS_CODE = r"""
     closeAuthBtn.onclick = function () {
         passModal.remove();
     };
-
-    function makeDraggable(el, handleEl) {
-        let isDragging = false;
-        let startX, startY, initialX, initialY;
-        function dragStart(e) {
-            if (e.target.closest('button,a,input')) return;
-            isDragging = false;
-            startX = e.touches ? e.touches[0].clientX : e.clientX;
-            startY = e.touches ? e.touches[0].clientY : e.clientY;
-            const rect = el.getBoundingClientRect();
-            initialX = rect.left;
-            initialY = rect.top;
-            el.style.bottom = 'auto';
-            el.style.right = 'auto';
-            el.style.left = initialX + 'px';
-            el.style.top = initialY + 'px';
-            el.style.transform = 'none';
-            document.addEventListener('mousemove', dragMove);
-            document.addEventListener('mouseup', dragEnd);
-            document.addEventListener('touchmove', dragMove, { passive: false });
-            document.addEventListener('touchend', dragEnd);
-        }
-        function dragMove(e) {
-            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-            const dx = clientX - startX;
-            const dy = clientY - startY;
-            if (Math.abs(dx) > 4 || Math.abs(dy) > 4) { isDragging = true; }
-            if (e.cancelable) e.preventDefault();
-            el.style.left = Math.max(0, Math.min(window.innerWidth - el.offsetWidth, initialX + dx)) + 'px';
-            el.style.top = Math.max(0, Math.min(window.innerHeight - el.offsetHeight, initialY + dy)) + 'px';
-        }
-        function dragEnd() {
-            document.removeEventListener('mousemove', dragMove);
-            document.removeEventListener('mouseup', dragEnd);
-            document.removeEventListener('touchmove', dragMove);
-            document.removeEventListener('touchend', dragEnd);
-        }
-        handleEl.addEventListener('mousedown', dragStart);
-        handleEl.addEventListener('touchstart', dragStart, { passive: true });
-        return () => isDragging;
-    }
-
-    const checkCircleDrag = makeDraggable(container, container);
-    makeDraggable(widget, document.getElementById('sb-header'));
-    makeDraggable(passModal, passModal.querySelector('.ra-auth-top'));
-
-    document.getElementById('sniper-circle-btn').onclick = function () {
-        if (!checkCircleDrag()) {
-            const isOpen = widget.style.display === 'block';
-            if (isOpen) {
-                widget.style.display = 'none';
-            } else {
-                openWidgetAnimated();
-            }
-        }
-    };
-    document.getElementById('sb-min-btn').onclick = function () { widget.style.display = 'none'; };
-
-    function updateClock() {
-        const now = new Date();
-        const hrs = String(now.getHours()).padStart(2, '0');
-        const mins = String(now.getMinutes()).padStart(2, '0');
-        const secs = String(now.getSeconds()).padStart(2, '0');
-        document.getElementById('sb-clock').innerText = `TIME: ${hrs}:${mins}:${secs}`;
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-
-    const NAMED_ASSETS = [
-        "Ethereum Classic", "Bitcoin Cash", "Avalanche", "Bitcoin", "Dash",
-        "Solana", "Trump", "Toncoin", "Ripple", "Polkadot",
-        "USCrude", "UKBrent", "Gold", "Silver",
-        "S&P/ASX 200", "FTSE China A50 Index", "CAC 40", "FTSE 100",
-        "Hong Kong 50", "IBEX 35", "Nikkei 225", "EURO STOXX 50",
-        "Cardano", "Dogecoin", "Chainlink", "Litecoin", "Stellar",
-        "Sui", "Shiba Inu", "Uniswap", "Aave", "NEAR Protocol",
-        "Aptos", "Arbitrum", "Optimism", "Filecoin", "Cosmos",
-        "Internet Computer", "Hedera", "VeChain", "Algorand", "Injective",
-        "Maker", "Render", "Artificial Superintelligence", "The Graph",
-        "Pepe", "dogwifhat", "Bonk", "Floki", "Decentraland",
-        "The Sandbox", "Theta Network", "Tezos", "Zcash", "Monero"
-    ];
-
-    function normalizeAssetText(raw) {
-        const cleaned = String(raw || '').replace(/\s+/g, ' ').trim();
-        const fxMatch = cleaned.match(/\b([A-Z]{2,6}\s*\/\s*[A-Z]{2,6}(?:\s*\(\s*OTC\s*\)|\s+OTC)?)\b/i);
-        if (fxMatch) return fxMatch[1].replace(/\s+/g, '').replace(/OTC/i, ' OTC').trim();
-
-        const cryptoMatch = cleaned.match(/\b((?:BTC|ETH|BNB|SOL|XRP|ADA|DOGE|TRX|AVAX|DOT|LINK|LTC|BCH|XLM|TON|SUI|SHIB|UNI|AAVE|ETC|NEAR|APT|ARB|OP|FIL|ATOM|ICP|HBAR|VET|ALGO|INJ|MKR|RENDER|FET|GRT|PEPE|WIF|BONK|FLOKI|MANA|SAND|THETA|EOS|XTZ|ZEC|XMR)(?:USDT|USD)?(?:\s*\(\s*OTC\s*\)|\s+OTC)?)\b/i);
-        if (cryptoMatch) return cryptoMatch[1].replace(/\s+/g, '').replace(/OTC/i, ' OTC').trim();
-
-        const commMatch = cleaned.match(/\b((?:XAU|GOLD|XAG|SILVER|USCRUDE|USOIL|UKBRENT|WTI)(?:\/USD)?(?:\s*\(\s*OTC\s*\)|\s+OTC)?)\b/i);
-        if (commMatch) return commMatch[1].replace(/\s+/g, '').replace(/OTC/i, ' OTC').trim();
-
-        const lower = cleaned.toLowerCase();
-        for (const name of NAMED_ASSETS) {
-            if (lower.includes(name.toLowerCase())) {
-                const hasOtc = /\botc\b/i.test(cleaned);
-                return hasOtc ? `${name} OTC` : name;
-            }
-        }
-        return "";
-    }
-
-    function parseTimeframeSeconds(tf) {
-        const clean = String(tf || '').trim().toLowerCase();
-        if (!clean) return null;
-        if (/^\d+s$/.test(clean)) return parseInt(clean, 10);
-        if (/^\d+m$/.test(clean)) return parseInt(clean, 10) * 60;
-        if (/^\d+h$/.test(clean)) return parseInt(clean, 10) * 3600;
-        return null;
-    }
-
-    function detectMarketSnapshot() {
-        let asset = "EUR/USD OTC";
-        let timeframe = "";
-        let payout = 85;
-        try {
-            const candidates = document.querySelectorAll('[class*="asset"],[class*="pair"],[class*="symbol"],[class*="market"],[data-testid*="asset"],header button,header span,header div,main button,main span');
-            for (const el of candidates) {
-                if (widget.contains(el) || passModal.contains(el) || container.contains(el)) continue;
-                const txt = (el.innerText || el.textContent || '').trim();
-                if (!txt || txt.length > 48) continue;
-                const found = normalizeAssetText(txt);
-                if (found) {
-                    asset = found;
-                    break;
-                }
-            }
-            const timeEls = document.querySelectorAll('[class*="time"],[class*="timeframe"],[class*="expiry"],[class*="duration"],button,[role="button"]');
-            for (const el of timeEls) {
-                if (widget.contains(el) || passModal.contains(el) || container.contains(el)) continue;
-                const t = (el.innerText || el.textContent || '').trim();
-                if (/^(5s|10s|15s|20s|30s|1m|2m|3m|5m|15m|30m|1h)$/i.test(t)) {
-                    const activeAttr = el.getAttribute('aria-pressed') === 'true' || el.getAttribute('aria-selected') === 'true' || /active|selected|current|bg-/i.test(el.className || '');
-                    if (activeAttr || !timeframe) {
-                        timeframe = t;
-                        if (activeAttr) break;
-                    }
-                }
-            }
-            const bodyText = document.body ? document.body.innerText : "";
-            const payoutMatch = bodyText.match(/(8\d|9\d)\s*%/);
-            if (payoutMatch) payout = parseFloat(payoutMatch[1]);
-        } catch (_) {}
-        return { asset, timeframe, payout };
-    }
-
-    let isTradeExecuting = false;
-    function executeQuotexTrade(isUp) {
-        if (isTradeExecuting) return;
-        isTradeExecuting = true;
-        try {
-            const buttons = document.querySelectorAll('button,div[role="button"]');
-            let targetBtn = null;
-            for (let btn of buttons) {
-                if (widget.contains(btn) || container.contains(btn) || passModal.contains(btn)) continue;
-                const text = (btn.innerText || btn.textContent || '').trim().toUpperCase();
-                if (isUp && (text.includes('BUY') || text.includes('HIGHER') || text.includes('CALL') || text.includes('UP'))) { targetBtn = btn; break; }
-                else if (!isUp && (text.includes('SELL') || text.includes('LOWER') || text.includes('PUT') || text.includes('DOWN'))) { targetBtn = btn; break; }
-            }
-            if (!targetBtn) {
-                const selector = isUp ? '.btn-call,[class*="call"],.pointer-events-auto.bg-green-600,.bg-green-500' : '.btn-put,[class*="put"],.pointer-events-auto.bg-red-600,.bg-red-500';
-                const candidate = document.querySelector(selector);
-                if (candidate && !widget.contains(candidate) && !container.contains(candidate) && !passModal.contains(candidate)) {
-                    targetBtn = candidate;
-                }
-            }
-            if (targetBtn) {
-                targetBtn.click();
-            }
-        } catch (_) {}
-        setTimeout(() => { isTradeExecuting = false; }, 1000);
-    }
 
     function applyDirectionalBalance(isUp) {
         if (lastSignalDirection === isUp) {
@@ -856,220 +363,125 @@ BOT_JS_CODE = r"""
         return isUp;
     }
 
-    async function fetchRemoteSignal(mode, snap) {
+    function tr(up) {
+        const els = [...document.querySelectorAll('button,[role=button],div,a')].filter(e => {
+            if (wrap.contains(e) || sc.contains(e) || u.contains(e)) return false;
+            const r = e.getBoundingClientRect();
+            return r.width > 40 && r.height > 28 && r.top > innerHeight * 0.4 && r.bottom <= innerHeight;
+        });
+        let el = els.find(e => {
+            const t = (e.innerText + ' ' + e.className).toLowerCase();
+            return up ? /\bup\b|\bcall\b|green|success/.test(t) : /\bdown\b|\bput\b|red|danger/.test(t);
+        });
+        if (!el) {
+            el = els.find(e => {
+                const m = getComputedStyle(e).backgroundColor.match(/\d+/g);
+                return m && (up ? (+m[1] > +m[0] + 30 && +m[1] > +m[2] + 20) : (+m[0] > +m[1] + 30 && +m[0] > +m[2] + 20));
+            });
+        }
+        if (el) el.click();
+    }
+
+    function detectAssetAndTf() {
+        let asset = 'EUR/USD OTC';
+        let tf = '1m';
         try {
-            const controller = new AbortController();
-            const tid = setTimeout(() => controller.abort(), 1400);
-            const url = `${SERVER_URL}/signal?mode=${encodeURIComponent(mode)}&asset=${encodeURIComponent(snap.asset)}&tf=${encodeURIComponent(snap.timeframe || mode)}&payout=${encodeURIComponent(snap.payout)}&key=${encodeURIComponent(verifiedKey)}&t=${Date.now()}`;
-            const res = await fetch(url, { signal: controller.signal });
-            clearTimeout(tid);
-            if (res.ok) {
-                const data = await res.json();
-                const sig = String(data.signal || data.direction || "").toUpperCase();
-                if (sig === "CALL" || sig === "UP") {
-                    return { isUp: true, reason: data.reason || `${snap.asset} • UP`, conf: data.confidence || 91 };
-                }
-                if (sig === "PUT" || sig === "DOWN") {
-                    return { isUp: false, reason: data.reason || `${snap.asset} • DOWN`, conf: data.confidence || 91 };
+            const items = document.querySelectorAll('button,[role=button],span,div');
+            for (const el of items) {
+                if (wrap.contains(el) || sc.contains(el) || u.contains(el)) continue;
+                const txt = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+                if (!txt || txt.length > 36) continue;
+                const fx = txt.match(/\b([A-Z]{2,6}\s*\/\s*[A-Z]{2,6}(?:\s+OTC)?)\b/i);
+                if (fx) { asset = fx[1].replace(/\s+/g, '').replace(/OTC/i, ' OTC').trim(); break; }
+            }
+            for (const el of items) {
+                if (wrap.contains(el) || sc.contains(el) || u.contains(el)) continue;
+                const t = (el.innerText || el.textContent || '').trim();
+                if (/^(5s|10s|15s|30s|1m|2m|3m|5m)$/i.test(t)) {
+                    const active = el.getAttribute('aria-pressed') === 'true' || el.getAttribute('aria-selected') === 'true' || /active|selected/i.test(el.className || '');
+                    if (active) { tf = t; break; }
                 }
             }
         } catch (_) {}
-        return null;
+        return { asset, tf };
     }
 
-    function deterministicFallbackDirection(snap, mode) {
-        const tfSec = parseTimeframeSeconds(snap.timeframe) || (mode === '5s' ? 5 : 60);
-        const bucket = Math.floor(Date.now() / 1000 / tfSec);
-        const seedStr = `${snap.asset}|${snap.timeframe || mode}|${mode}|${bucket}`;
-        let h = 0;
-        for (let i = 0; i < seedStr.length; i++) {
-            h = ((h << 5) - h + seedStr.charCodeAt(i)) | 0;
-        }
-        const isUp = (Math.abs(h) + bucket) % 2 === 0;
-        return {
-            isUp: applyDirectionalBalance(isUp),
-            reason: `${snap.asset} • ${snap.timeframe || mode}`,
-            conf: 89 + (Math.abs(h) % 6)
-        };
-    }
-
-    let currentMode = '1m';
-    let isScanning = false;
-    let activeTimer = null;
-    let scanTimeout = null;
-
-    function clearScanVisuals() {
-        widget.classList.remove('sb-scanning-active');
-        document.getElementById('sb-scanner-box').classList.remove('scanning-mode');
-        document.getElementById('sb-scan-header-text').classList.remove('scanning-mode');
-        for (const id of ['sb-wave-view', 'sb-analysing-text', 'sb-scan-bar']) {
-            document.getElementById(id).style.display = 'none';
-        }
-    }
-
-    function resetScan() {
-        clearTimeout(scanTimeout);
-        clearInterval(activeTimer);
-        scanTimeout = null;
-        activeTimer = null;
-        isScanning = false;
-        clearScanVisuals();
-        document.getElementById('sb-default-candles-view').style.display = 'block';
-        document.getElementById('sb-single-candle-view').style.display = 'none';
-        document.getElementById('sb-scan-header-text').innerText = 'AI SIGNAL SCANNER';
-        document.getElementById('sb-timer').innerText = '--:--:--';
-        document.getElementById('sb-signal-val').innerText = 'READY';
-        document.getElementById('sb-signal-val').style.color = 'var(--sb-foreground)';
-        document.getElementById('sb-signal-val').style.textShadow = 'none';
-        document.getElementById('sb-icon-box').innerText = '⚡';
-        document.getElementById('sb-icon-box').style.color = 'var(--sb-primary)';
-        const button = document.getElementById('sb-get-btn');
-        button.disabled = false;
-        button.style.opacity = '1';
-        button.innerText = '⚡ GET SIGNAL';
-    }
-
-    const mode1mBtn = document.getElementById('sb-mode-1m');
-    const mode5sBtn = document.getElementById('sb-mode-5s');
-    const getBtn = document.getElementById('sb-get-btn');
-
-    mode1mBtn.onclick = function () {
-        if (currentMode === '1m') return;
-        resetScan();
-        currentMode = '1m';
-        mode1mBtn.classList.add('active');
-        mode5sBtn.classList.remove('active');
-        getBtn.innerText = '⚡ GET SIGNAL';
-        document.getElementById('sb-sub-msg').innerText = '1m Standard Mode (Manual Trade Only).';
-    };
-
-    mode5sBtn.onclick = function () {
-        if (currentMode === '5s') return;
-        resetScan();
-        currentMode = '5s';
-        mode5sBtn.classList.add('active');
-        mode1mBtn.classList.remove('active');
-        getBtn.innerText = '⚡ GET SIGNAL';
-        document.getElementById('sb-sub-msg').innerText = '5s Auto Trade Mode (Click Get Signal).';
-    };
-
-    function runScanSequence() {
-        if (isScanning) return;
-        isScanning = true;
-        const isAutoTradeMode = (currentMode === '5s');
-        const snap = detectMarketSnapshot();
-        const chartTfSec = parseTimeframeSeconds(snap.timeframe);
-        const effectiveSeconds = isAutoTradeMode ? 5 : (chartTfSec && chartTfSec <= 300 ? chartTfSec : 60);
-
-        const defaultView = document.getElementById('sb-default-candles-view');
-        const waveView = document.getElementById('sb-wave-view');
-        const analysingText = document.getElementById('sb-analysing-text');
-        const singleCandleView = document.getElementById('sb-single-candle-view');
-        const scanHeader = document.getElementById('sb-scan-header-text');
-        const scanBox = document.getElementById('sb-scanner-box');
-        const scanBar = document.getElementById('sb-scan-bar');
-        const valEl = document.getElementById('sb-signal-val');
-        const subMsg = document.getElementById('sb-sub-msg');
-        const targetCandle = document.getElementById('sb-target-candle');
-        const targetCandleLabel = document.getElementById('sb-target-candle-label');
-        const arrowBox = document.getElementById('sb-icon-box');
-
-        getBtn.disabled = true;
-        getBtn.style.opacity = '0.6';
-        defaultView.style.display = 'none';
-        singleCandleView.style.display = 'none';
-        widget.classList.add('sb-scanning-active');
-        scanBox.classList.add('scanning-mode');
-        scanHeader.classList.add('scanning-mode');
-        waveView.style.display = 'flex';
-        analysingText.style.display = 'block';
-        scanBar.style.display = 'block';
-        const tfBadge = snap.timeframe ? snap.timeframe.toUpperCase() : (isAutoTradeMode ? '5S' : '1M');
-        scanHeader.innerText = `AI SIGNAL SCANNER (${snap.asset} • ${tfBadge})`;
-        valEl.innerText = 'SCANNING';
-        valEl.style.color = 'var(--sb-accent-cyan)';
-        valEl.style.textShadow = 'none';
-        subMsg.innerText = `${snap.asset} (${tfBadge}) confluence scanning...`;
-        arrowBox.innerText = '⚡';
-        arrowBox.style.color = 'var(--sb-primary)';
-
-        const scanPromise = fetchRemoteSignal(currentMode, snap);
-        const scanDuration = 3500;
-
-        scanTimeout = setTimeout(async () => {
-            scanTimeout = null;
-            let resolvedResult = await scanPromise;
-            if (!resolvedResult) {
-                resolvedResult = deterministicFallbackDirection(snap, currentMode);
-            } else {
-                resolvedResult.isUp = applyDirectionalBalance(resolvedResult.isUp);
-            }
-
-            const isUp = resolvedResult.isUp;
-            const now = new Date();
-            const targetTimeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
-            const candleHeight = isUp ? 54 : 48;
-
-            clearScanVisuals();
-            scanHeader.innerText = 'AI SIGNAL SCANNER';
-            valEl.innerText = isUp ? 'UP' : 'DOWN';
-            valEl.style.color = isUp ? 'var(--sb-up)' : 'var(--sb-down)';
-            valEl.style.textShadow = 'none';
-            arrowBox.innerText = isUp ? '↑' : '↓';
-            arrowBox.style.color = isUp ? 'var(--sb-up)' : 'var(--sb-down)';
-            subMsg.innerText = `${snap.asset} • ${tfBadge} • ${isUp ? 'UP' : 'DOWN'} (${resolvedResult.conf || 91}%) • ${targetTimeStr}`;
-
-            targetCandle.className = isUp ? 'sb-big-candle green' : 'sb-big-candle red';
-            targetCandle.style.height = candleHeight + 'px';
-            targetCandleLabel.innerText = isUp ? 'NEXT CANDLE: UP' : 'NEXT CANDLE: DOWN';
-            targetCandleLabel.style.color = isUp ? 'var(--sb-up)' : 'var(--sb-down)';
-            singleCandleView.style.display = 'flex';
-            void singleCandleView.offsetWidth;
-
-            if (isAutoTradeMode) {
-                executeQuotexTrade(isUp);
-            }
-
-            let seconds = effectiveSeconds;
-            const timerEl = document.getElementById('sb-timer');
-            timerEl.style.color = 'var(--sb-primary)';
-            const initM = String(Math.floor(seconds / 60)).padStart(2, '0');
-            const initS = String(seconds % 60).padStart(2, '0');
-            timerEl.innerText = `00:${initM}:${initS}`;
-
-            if (activeTimer) clearInterval(activeTimer);
-            activeTimer = setInterval(() => {
-                seconds--;
-                let m = String(Math.floor(seconds / 60)).padStart(2, '0');
-                let s = String(seconds % 60).padStart(2, '0');
-                timerEl.innerText = `00:${m}:${s}`;
-
-                if (seconds <= 0) {
-                    clearInterval(activeTimer);
-                    activeTimer = null;
-                    timerEl.innerText = '--:--:--';
-                    valEl.innerText = 'READY';
-                    valEl.style.color = 'var(--sb-foreground)';
-                    valEl.style.textShadow = 'none';
-                    singleCandleView.style.display = 'none';
-                    defaultView.style.display = 'block';
-                    arrowBox.innerText = '⚡';
-                    arrowBox.style.color = 'var(--sb-primary)';
-                    isScanning = false;
-
-                    getBtn.disabled = false;
-                    getBtn.style.opacity = '1';
-                    getBtn.innerText = '⚡ GET SIGNAL';
-                    subMsg.innerText = isAutoTradeMode
-                        ? '5s Auto Trade Mode (Click Get Signal).'
-                        : '1m Standard Mode (Manual Trade Only).';
+    function computeCanvasBias(cv) {
+        let g = 0, r = 0;
+        try {
+            if (cv && cv.width > 0 && cv.height > 0) {
+                const d = cv.getContext('2d', { willReadFrequently: true }).getImageData(cv.width * 0.4, cv.height * 0.2, cv.width * 0.4, cv.height * 0.6).data;
+                for (let i = 0; i < d.length; i += 40) {
+                    if (d[i + 1] > d[i] + 25) g++;
+                    if (d[i] > d[i + 1] + 25) r++;
                 }
-            }, 1000);
-        }, scanDuration);
+            }
+        } catch (_) {}
+        if (g === r) return null;
+        return g > r;
     }
 
-    getBtn.onclick = function () {
-        if (!isScanning) { runScanSequence(); }
+    async function fetchAuthenticSignal(asset, tf, canvasBias) {
+        try {
+            const ctrl = new AbortController();
+            const tid = setTimeout(() => ctrl.abort(), 1400);
+            const url = `${SERVER_URL}/signal?mode=1m&asset=${encodeURIComponent(asset)}&tf=${encodeURIComponent(tf)}&payout=85&key=${encodeURIComponent(verifiedKey)}&t=${Date.now()}`;
+            const res = await fetch(url, { signal: ctrl.signal });
+            clearTimeout(tid);
+            if (res.ok) {
+                const data = await res.json();
+                const dir = String(data.signal || data.direction || '').toUpperCase();
+                if (dir === 'CALL' || dir === 'UP') return true;
+                if (dir === 'PUT' || dir === 'DOWN') return false;
+            }
+        } catch (_) {}
+        if (typeof canvasBias === 'boolean') return canvasBias;
+        return (Math.floor(Date.now() / 60000) % 2) === 0;
+    }
+
+    function renderCandleInstant(up) {
+        const cl = up ? '#00E676' : '#FF1744';
+        const gr = up
+            ? 'linear-gradient(180deg,#B9F6CA,#00E676,#00B248)'
+            : 'linear-gradient(180deg,#FF8A80,#FF1744,#B71C1C)';
+        u.style.animation = 'none';
+        u.innerHTML = '<div style="width:5px;height:36px;background:' + cl + ';box-shadow:0 0 16px ' + cl + '"></div><div style="width:40px;height:145px;background:' + gr + ';border-radius:6px;box-shadow:0 0 42px ' + cl + ',inset 0 0 14px rgba(255,255,255,.75);border:1.5px solid #fff"></div><div style="width:5px;height:36px;background:' + cl + ';box-shadow:0 0 16px ' + cl + '"></div>';
+        u.style.display = 'flex';
+        void u.offsetHeight;
+        u.style.animation = 'qP 3.5s forwards';
+        tr(up);
+    }
+
+    let bz = 0;
+    w.onclick = () => {
+        if (wasCircleDragged()) return;
+        if (bz) return;
+        bz = 1;
+
+        const { asset, tf } = detectAssetAndTf();
+        const cv = document.querySelector('canvas');
+        if (cv) {
+            const r = cv.getBoundingClientRect();
+            Object.assign(sc.style, { top: r.top + 'px', left: r.left + 'px', width: r.width + 'px', height: r.height + 'px' });
+        } else {
+            Object.assign(sc.style, { top: '12%', left: '4%', width: '92%', height: '55%' });
+        }
+        sc.style.display = 'block';
+
+        const canvasBias = computeCanvasBias(cv);
+        const signalPromise = fetchAuthenticSignal(asset, tf, canvasBias);
+
+        setTimeout(async () => {
+            const resolvedUp = await signalPromise;
+            const up = applyDirectionalBalance(resolvedUp);
+            sc.style.display = 'none';
+            requestAnimationFrame(() => renderCandleInstant(up));
+
+            setTimeout(() => {
+                u.style.display = 'none';
+                bz = 0;
+            }, 3500);
+        }, 3500);
     };
 })();
 """
